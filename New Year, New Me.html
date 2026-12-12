@@ -1,0 +1,568 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>New Year, New Me</title>
+<meta name="claude:search" content="Interactive Christmas-themed speaking club session page for English learners on the topic 'New Year, New Me: Is Reinventing Yourself Overrated?'. Six timed stages for a 35 minute session plus a motivating ending with a weekly challenge generator with a built-in countdown timer, a resolution roulette, flip-card vocabulary, hot takes with voting, memes, real statistics, a sorting game and a wrap-up. Christmas theme in pine green, cranberry and gold, with string lights and falling snow.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a midnight "run of show" page. Sticky stage bar, big countdown hero, six stage bands that alternate ground colour. */
+:root{
+  --bg:#0F2A21; --bg2:#163A2D; --card:#1D4A39; --ink:#FFF6E6; --muted:#B9D4C6;
+  --accent:#F0475B; --gold:#F6CF6B; --mint:#7BD88F; --line:rgba(255,246,230,.18); --on-accent:#0F2A21;
+  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"DM Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --bg:#FFF8EC; --bg2:#F6EAD3; --card:#FFFDF7; --ink:#0F3A2A; --muted:#3F6353;
+    --accent:#B3182D; --gold:#8F6A0A; --mint:#1B6B3A; --line:rgba(15,58,42,.2); --on-accent:#FFFDF7;
+    color-scheme:light;
+  }
+}
+:root[data-theme="light"]{
+  --bg:#FFF8EC; --bg2:#F6EAD3; --card:#FFFDF7; --ink:#0F3A2A; --muted:#3F6353;
+  --accent:#B3182D; --gold:#8F6A0A; --mint:#1B6B3A; --line:rgba(15,58,42,.2); --on-accent:#FFFDF7;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+h1,h2,h3{font-family:var(--display);line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase;font-size:.78rem}
+
+:root{--snow:#fff}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--snow:#8FB1A6}}
+:root[data-theme="light"]{--snow:#8FB1A6}
+:root[data-theme="dark"]{--snow:#fff}
+/* christmas: string lights along the top of the hero, snow drifting over it, candy-cane progress */
+.hero::before,footer::before{content:"";position:absolute;left:0;right:0;top:env(safe-area-inset-top,0px);height:46px;pointer-events:none;filter:drop-shadow(0 0 5px rgba(246,207,107,.55));
+  background:
+    radial-gradient(circle at 12px 28px,var(--accent) 0 6px,transparent 7px) 0 0/96px 46px repeat-x,
+    radial-gradient(circle at 36px 30px,var(--gold) 0 6px,transparent 7px) 0 0/96px 46px repeat-x,
+    radial-gradient(circle at 60px 28px,var(--mint) 0 6px,transparent 7px) 0 0/96px 46px repeat-x,
+    radial-gradient(circle at 84px 30px,var(--gold) 0 6px,transparent 7px) 0 0/96px 46px repeat-x,
+    linear-gradient(to bottom,transparent 9px,var(--muted) 9px 11px,transparent 11px) 0 0/100% 46px no-repeat}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.8;
+  background-image:radial-gradient(2px 2px at 20px 30px,var(--snow),transparent),radial-gradient(3px 3px at 90px 90px,var(--snow),transparent),radial-gradient(2px 2px at 150px 140px,var(--snow),transparent);
+  background-size:200px 200px,260px 260px,320px 320px;animation:snow 22s linear infinite}
+@keyframes snow{to{background-position:40px 200px,-30px 260px,60px 320px}}
+.seg i{background:repeating-linear-gradient(135deg,var(--accent) 0 8px,var(--ink) 8px 16px)}
+.hero .wrap{position:relative;z-index:1}
+
+/* sticky stage bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;gap:12px;align-items:center;padding-block:10px}
+.chips{display:flex;gap:8px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;text-decoration:none;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.9rem;white-space:nowrap}
+.chip b{font-family:var(--mono);font-weight:500;margin-left:6px;opacity:.8}
+.chip.now{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+.chip:hover{color:var(--ink);border-color:var(--ink)}
+.chip.now:hover{color:var(--on-accent)}
+.clock-mini{flex:none;font-family:var(--mono);font-size:1.05rem;color:var(--gold);min-width:4.2em;text-align:right}
+
+/* hero */
+.hero{margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 84px);padding-bottom:56px;position:relative;overflow:hidden;
+  background:
+    radial-gradient(circle at 12% 18%,var(--gold) 0 3px,transparent 4px),
+    radial-gradient(circle at 28% 70%,var(--accent) 0 4px,transparent 5px),
+    radial-gradient(circle at 46% 12%,var(--mint) 0 3px,transparent 4px),
+    radial-gradient(circle at 63% 82%,var(--gold) 0 3px,transparent 4px),
+    radial-gradient(circle at 78% 22%,var(--accent) 0 4px,transparent 5px),
+    radial-gradient(circle at 91% 64%,var(--mint) 0 3px,transparent 4px),
+    radial-gradient(circle at 85% 6%,var(--bg2),transparent 55%),var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.eyebrow{color:var(--gold);margin-bottom:18px}
+.hero h1{font-size:clamp(3rem,8.5vw,6.4rem);font-weight:800;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--accent);display:inline-block;transform:rotate(-2deg)}
+.hero .sub{font-size:clamp(1.15rem,2.4vw,1.5rem);margin-top:20px;max-width:30ch;color:var(--muted)}
+.board{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;min-width:0}
+.digits{font-family:var(--mono);font-weight:500;font-size:clamp(3.6rem,10vw,5.6rem);line-height:1;color:var(--gold);letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.board .lbl{color:var(--muted);margin-bottom:8px}
+.now-line{margin-top:10px;min-height:3em;color:var(--ink)}
+.track{display:flex;gap:4px;margin:18px 0}
+.seg{height:10px;border-radius:5px;background:var(--line);overflow:hidden;position:relative}
+.seg i{position:absolute;inset:0 auto 0 0;width:0;background:var(--accent)}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px}
+.btn{border:1px solid var(--line);background:transparent;border-radius:12px;padding:10px 18px;font-weight:700;min-height:44px}
+.btn:hover{border-color:var(--ink)}
+.btn.main{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.main:hover{filter:brightness(1.08)}
+
+/* stage bands */
+.stage{padding-block:72px;scroll-margin-top:60px;border-top:1px solid var(--line)}
+.stage:nth-of-type(even){background:var(--bg2)}
+.stage-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px;margin-bottom:12px}
+.stage-head h2{font-size:clamp(2.2rem,5.5vw,3.6rem);font-weight:800}
+.tag{color:var(--gold)}
+.live-pill{display:none;background:var(--accent);color:var(--on-accent);border-radius:999px;padding:3px 12px;font-weight:700}
+.stage.live .live-pill{display:inline-block}
+.lead{font-size:1.2rem;color:var(--muted);max-width:52ch;margin-bottom:32px}
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* roulette */
+.spinner{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:32px;display:grid;gap:24px;grid-template-columns:1fr auto;align-items:center}
+.spinner .q{font-family:var(--display);font-weight:600;font-size:clamp(1.5rem,3.6vw,2.4rem);line-height:1.15;min-height:3.5em;display:flex;align-items:center;min-width:0}
+.spinner.go .q{color:var(--muted)}
+
+/* flip cards */
+.flip{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;text-align:left;min-height:170px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-width:0}
+.flip:hover{border-color:var(--gold)}
+.flip .w{font-family:var(--display);font-weight:800;font-size:1.6rem;line-height:1.1}
+.flip .hint{color:var(--muted)}
+.flip .def{font-weight:500}
+.flip .ex{color:var(--mint);font-style:italic}
+.flip .back{display:none}
+.flip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.flip[aria-pressed="true"] .front{display:none}
+.flip[aria-pressed="true"] .back{display:block}
+.flip[aria-pressed="true"] .ex{color:var(--accent)}
+.flip[aria-pressed="true"] .hint{color:var(--bg);opacity:.7}
+
+/* memes */
+.memes{margin-bottom:36px}
+.meme{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.meme .p{padding:18px 20px;flex:1}
+.meme .p small{display:block;color:var(--muted);margin-bottom:6px}
+.meme .p b{font-family:var(--display);font-size:1.25rem;line-height:1.2;display:block}
+.meme .p+.p{background:var(--accent);color:var(--on-accent)}
+.meme .p+.p small{color:var(--on-accent);opacity:.75}
+.meme .rate{padding:10px 20px;border-top:1px solid var(--line);color:var(--muted)}
+
+/* hot takes */
+.take{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;gap:14px;min-width:0}
+.take h3{font-size:1.45rem;font-weight:600;line-height:1.2}
+.take .why{color:var(--mint);min-height:1.6em}
+.votes{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.vote{border:1px solid var(--line);border-radius:10px;padding:8px 14px;background:transparent;font-weight:700;min-height:44px}
+.vote:hover{border-color:var(--ink)}
+.vote .n{font-family:var(--mono);margin-left:8px;color:var(--gold)}
+.split{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--line)}
+.split i{display:block;height:100%;transition:width .3s}
+.split .a{background:var(--mint)}.split .d{background:var(--accent)}
+.take .ghost{justify-self:start;font-size:.9rem;color:var(--muted);background:none;border:0;padding:4px 0;text-decoration:underline;text-underline-offset:3px}
+.take .ghost:hover{color:var(--ink)}
+
+/* numbers */
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.stat .big{font-family:var(--display);font-weight:800;font-size:clamp(3rem,6vw,4.4rem);line-height:1;color:var(--accent)}
+.stat p{color:var(--muted)}
+.stat p b{color:var(--ink)}
+.dropchart{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;margin-top:16px}
+.dropchart h3{font-size:1.2rem;margin-bottom:14px}
+.row{display:grid;grid-template-columns:7.5em 1fr 3.5em;gap:12px;align-items:center;margin-bottom:10px}
+.row .t{color:var(--muted);font-size:.92rem}
+.row .b{height:20px;background:var(--line);border-radius:10px;overflow:hidden}
+.row .b i{display:block;height:100%;background:var(--gold);border-radius:10px}
+.row:last-child .b i{background:var(--accent)}
+.row .v{font-family:var(--mono);text-align:right}
+.src{margin-top:18px;color:var(--muted);font-size:.9rem}
+.src a{color:var(--gold)}
+.ask{margin-top:24px;font-family:var(--display);font-weight:600;font-size:1.5rem}
+
+/* sort */
+.chipset{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.sortchip{border:2px dashed var(--line);border-radius:999px;padding:10px 18px;background:var(--card);font-weight:500;min-height:44px}
+.sortchip[data-s="over"]{border:2px solid var(--accent);background:var(--accent);color:var(--on-accent);font-weight:700}
+.sortchip[data-s="worth"]{border:2px solid var(--mint);background:var(--mint);color:var(--bg);font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:8px 24px;color:var(--muted);margin-bottom:20px}
+.legend span b{font-family:var(--mono);margin-right:6px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;border:2px dashed var(--muted)}
+.dot.o{background:var(--accent);border-color:var(--accent)}.dot.w{background:var(--mint);border-color:var(--mint)}
+
+/* wrap-up */
+.form{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.form label{flex:1 1 100%;font-family:var(--display);font-weight:600;font-size:1.4rem}
+.form input{flex:1 1 260px;min-width:0;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font:inherit;min-height:48px}
+.form input::placeholder{color:var(--muted)}
+.tickets{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-bottom:40px}
+.ticket{background:var(--ink);color:var(--bg);border-radius:14px;padding:16px 18px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start;font-weight:500;min-width:0;overflow-wrap:anywhere}
+.ticket small{display:block;font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;opacity:.65;font-size:.7rem;margin-bottom:4px}
+.ticket button{background:none;border:0;font-size:1.2rem;line-height:1;padding:2px 6px;opacity:.6}
+.ticket button:hover{opacity:1}
+.empty{color:var(--muted);grid-column:1/-1;border:1px dashed var(--line);border-radius:14px;padding:18px}
+.final{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px}
+.final h3{font-size:clamp(1.6rem,4vw,2.4rem);margin-bottom:18px}
+.final .votes{gap:12px}
+footer{padding-block:40px;color:var(--muted);text-align:center;border-top:1px solid var(--line)}
+
+/* festive, site-wide: garland between stages, stars on headings, colour-coded card tops, snow over everything, trees */
+.stage{position:relative}
+.stage::before{content:"";position:absolute;left:0;right:0;top:0;height:26px;pointer-events:none;
+  background:
+    radial-gradient(circle at 24px 15px,var(--accent) 0 3.5px,transparent 4.5px) 0 0/48px 26px repeat-x,
+    radial-gradient(circle at 24px 0,var(--mint) 0 21px,transparent 22px) 0 0/48px 26px repeat-x}
+.stage-head h2::before{content:"";display:inline-block;width:.5em;height:.5em;margin-right:.32em;background:var(--gold);vertical-align:.08em;
+  clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:15;opacity:.55;
+  background-image:radial-gradient(2px 2px at 40px 60px,var(--snow),transparent),radial-gradient(3px 3px at 130px 150px,var(--snow),transparent),radial-gradient(2px 2px at 220px 40px,var(--snow),transparent);
+  background-size:240px 240px,300px 300px,360px 360px;animation:snow2 26s linear infinite}
+@keyframes snow2{to{background-position:-30px 240px,40px 300px,-50px 360px}}
+.flip,.take,.stat,.pt,.meme{border-top:4px solid var(--accent)}
+.grid>:nth-child(3n+2){border-top-color:var(--gold)}
+.grid>:nth-child(3n+3){border-top-color:var(--mint)}
+.tr{fill:var(--mint);stroke:var(--bg);stroke-width:2;stroke-linejoin:round}
+.ts{fill:var(--gold)}.tb{fill:var(--accent)}.tg{fill:var(--gold)}
+.trees{display:block;width:min(320px,80%);height:auto;margin-top:32px}
+footer{position:relative;overflow:hidden;padding-top:84px}
+footer::before{top:0}
+.ticket small{color:var(--accent);opacity:1}
+
+/* ending */
+.end{text-align:center}
+.end .wrap{display:grid;gap:36px;justify-items:center}
+.quote{font-family:var(--display);font-weight:800;font-size:clamp(2rem,5.6vw,4rem);line-height:1.08;max-width:20ch;text-wrap:balance}
+.quote em{font-style:normal;color:var(--accent)}
+.end .g3{width:100%;text-align:left}
+.pt{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;min-width:0}
+.pt h3{font-size:1.4rem;margin-bottom:8px;color:var(--gold)}
+.pt p{color:var(--muted)}
+.challenge{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;width:100%;max-width:680px;display:grid;gap:16px;justify-items:center}
+.challenge .c{font-family:var(--display);font-weight:600;font-size:clamp(1.3rem,3vw,1.9rem);line-height:1.2;min-height:2.4em;display:flex;align-items:center}
+.merry{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,5vw,3rem);color:var(--gold);line-height:1.1}
+@media (max-width:900px){
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:minmax(0,1fr)}
+  .hero .wrap{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .g4,.g2{grid-template-columns:minmax(0,1fr)}
+  .spinner{grid-template-columns:minmax(0,1fr);padding:22px}
+  .stage{padding-block:52px}
+  .row{grid-template-columns:5.5em 1fr 3em}
+  .clock-mini{min-width:3.6em}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="tree" viewBox="0 0 100 130"><polygon class="tr" points="50,14 78,50 22,50"/><polygon class="tr" points="50,32 84,78 16,78"/><polygon class="tr" points="50,56 92,108 8,108"/><rect x="43" y="108" width="14" height="18" fill="#8A5A2B"/><polygon class="ts" points="50,0 54,9 63,9 56,15 59,24 50,18 41,24 44,15 37,9 46,9"/><circle class="tb" cx="42" cy="64" r="5"/><circle class="tg" cx="60" cy="88" r="5"/><circle class="tb" cx="30" cy="98" r="5"/><circle class="tg" cx="66" cy="62" r="4"/><circle class="tb" cx="54" cy="40" r="4"/></symbol></svg>
+<nav class="bar" aria-label="Session stages">
+  <div class="wrap">
+    <div class="chips" id="chips"></div>
+    <div class="clock-mini" id="mini" aria-live="off">35:00</div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow mono">Speaking club · 35 minutes · Christmas edition</p>
+      <h1>New Year, <em>New Me?</em></h1>
+      <p class="sub">Is reinventing yourself overrated?</p>
+      <svg class="trees" viewBox="0 0 260 130" aria-hidden="true"><use href="#tree" x="0" y="0" width="100" height="130"/><use href="#tree" x="92" y="39" width="70" height="91"/><use href="#tree" x="166" y="13" width="90" height="117"/></svg>
+    </div>
+    <div class="board">
+      <p class="lbl mono">Time left</p>
+      <div class="digits" id="digits">35:00</div>
+      <p class="now-line" id="nowline">Press start when everyone is here.</p>
+      <div class="track" id="track" aria-hidden="true"></div>
+      <div class="ctrl">
+        <button class="btn main" id="start" type="button">Start session</button>
+        <button class="btn" id="next" type="button">Next stage</button>
+        <button class="btn" id="reset" type="button">Reset</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="stage" id="warm" data-stage="0">
+  <div class="wrap">
+    <div class="stage-head"><h2>Resolution roulette</h2><span class="tag mono">Stage 1 · 5 min</span><span class="live-pill mono">Now</span></div>
+    <p class="lead">Spin. Answer. Pass the phone to the next person.</p>
+    <div class="spinner" id="spinner">
+      <p class="q" id="q" aria-live="polite">Ready? Hit spin.</p>
+      <button class="btn main" id="spin" type="button">Spin</button>
+    </div>
+  </div>
+</section>
+
+<section class="stage" id="words" data-stage="1">
+  <div class="wrap">
+    <div class="stage-head"><h2>Words you'll need</h2><span class="tag mono">Stage 2 · 5 min</span><span class="live-pill mono">Now</span></div>
+    <p class="lead">Tap a card. Read the meaning. Use the word in your own sentence before you move on.</p>
+    <div class="grid g4" id="cards"></div>
+  </div>
+</section>
+
+<section class="stage" id="takes" data-stage="2">
+  <div class="wrap">
+    <div class="stage-head"><h2>Hot takes</h2><span class="tag mono">Stage 3 · 10 min</span><span class="live-pill mono">Now</span></div>
+    <p class="lead">Memes first, then arguments. Everyone picks a side, then defends it.</p>
+    <div class="grid g3 memes">
+      <div class="meme"><div class="p"><small class="mono">Jan 1</small><b>"This year I will wake up at 5am."</b></div><div class="p"><small class="mono">Jan 3</small><b>"This year I will make peace with 9am."</b></div><div class="rate mono">Relatable? Rate 1–10</div></div>
+      <div class="meme"><div class="p"><small class="mono">New me</small><b>New haircut, new playlist, new name on every app.</b></div><div class="p"><small class="mono">Same me</small><b>Still replies "lol" to every voice message.</b></div><div class="rate mono">Relatable? Rate 1–10</div></div>
+      <div class="meme"><div class="p"><small class="mono">Dec 25, 9 pm</small><b>"After the holidays I'm locking in."</b></div><div class="p"><small class="mono">Dec 26, 10 am</small><b>"After New Year I'm locking in."</b></div><div class="rate mono">Relatable? Rate 1–10</div></div>
+    </div>
+    <div class="grid g2" id="takelist"></div>
+  </div>
+</section>
+
+<section class="stage" id="numbers" data-stage="3">
+  <div class="wrap">
+    <div class="stage-head"><h2>The numbers</h2><span class="tag mono">Stage 4 · 4 min</span><span class="live-pill mono">Now</span></div>
+    <p class="lead">Real research. Read it aloud, then react.</p>
+    <div class="grid g3">
+      <div class="stat"><div class="big">~60%</div><p><b>drop their resolutions</b> by the six-month mark.</p></div>
+      <div class="stat"><div class="big">19%</div><p>still kept their resolutions <b>after two years</b> in a 1998 study.</p></div>
+      <div class="stat"><div class="big">Mon · 1st · Jan</div><p>The <b>fresh start effect</b>: diet searches, gym visits and goal contracts jump at the start of a week, month or year, and after birthdays.</p></div>
+    </div>
+    <div class="dropchart">
+      <h3>Who is still going?</h3>
+      <div class="row"><span class="t">January 1</span><span class="b"><i style="width:100%"></i></span><span class="v">100%</span></div>
+      <div class="row"><span class="t">6 months</span><span class="b"><i style="width:40%"></i></span><span class="v">~40%</span></div>
+      <div class="row"><span class="t">2 years</span><span class="b"><i style="width:19%"></i></span><span class="v">19%</span></div>
+    </div>
+    <p class="src">Sources: <a href="https://www.apa.org/monitor/jan04/solutions" target="_blank" rel="noopener">APA Monitor, "Making resolutions stick"</a> (the 6-month figure is about 40% still going, read from "nearly 60% drop"); <a href="https://knowledge.wharton.upenn.edu/article/need-fresh-start-heres-begin/" target="_blank" rel="noopener">Knowledge at Wharton</a>, on Dai, Milkman &amp; Riis (2014).</p>
+    <p class="ask">If a fresh start works, why do most resolutions still fail?</p>
+  </div>
+</section>
+
+<section class="stage" id="sort" data-stage="4">
+  <div class="wrap">
+    <div class="stage-head"><h2>Sort it out</h2><span class="tag mono">Stage 5 · 7 min</span><span class="live-pill mono">Now</span></div>
+    <p class="lead">Tap a change once for <b>overrated</b>, twice for <b>worth it</b>, three times to reset. Argue about the ones you disagree on.</p>
+    <div class="legend">
+      <span><i class="dot"></i>Not sorted <b id="cn">0</b></span>
+      <span><i class="dot o"></i>Overrated <b id="co">0</b></span>
+      <span><i class="dot w"></i>Worth it <b id="cw">0</b></span>
+    </div>
+    <div class="chipset" id="chipset"></div>
+    <p class="ask">Pick one you called overrated and convince the group it isn't.</p>
+  </div>
+</section>
+
+<section class="stage" id="wrap" data-stage="5">
+  <div class="wrap">
+    <div class="stage-head"><h2>Wrap-up</h2><span class="tag mono">Stage 6 · 4 min</span><span class="live-pill mono">Now</span></div>
+    <p class="lead">Keep it tiny. One small thing you can actually do.</p>
+    <form class="form" id="form">
+      <label for="plan">In 2027 I will try a tiny version of…</label>
+      <input id="plan" type="text" maxlength="90" placeholder="a 10-minute walk after lunch" autocomplete="off">
+      <button class="btn main" type="submit">Add to the wall</button>
+    </form>
+    <div class="tickets" id="tickets"></div>
+    <div class="final">
+      <h3>So… is reinventing yourself overrated?</h3>
+      <div class="votes" id="final"></div>
+    </div>
+  </div>
+</section>
+
+<section class="stage end" id="end">
+  <div class="wrap">
+    <p class="tag mono">One last thing</p>
+    <p class="quote">You don't need a new you. Just a <em>slightly braver</em> version of the one you already are.</p>
+    <div class="grid g3">
+      <div class="pt"><h3>Start tiny</h3><p>A small plan you actually do beats a big promise you forget.</p></div>
+      <div class="pt"><h3>Any day counts</h3><p>Mondays, birthdays and new months feel like fresh starts. So can a random Tuesday.</p></div>
+      <div class="pt"><h3>Bring a friend</h3><p>Tell someone your plan. Check in with them next week.</p></div>
+    </div>
+    <div class="challenge">
+      <p class="mono tag">Your challenge for this week</p>
+      <p class="c" id="chal" aria-live="polite">Tap the button to get yours.</p>
+      <button class="btn main" id="chalbtn" type="button">Give me a challenge</button>
+    </div>
+    <svg class="trees" viewBox="0 0 260 130" aria-hidden="true"><use href="#tree" x="0" y="13" width="90" height="117"/><use href="#tree" x="80" y="0" width="100" height="130"/><use href="#tree" x="170" y="39" width="70" height="91"/></svg>
+    <p class="merry">Merry Christmas and a brave new year.</p>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><p class="mono">Merry Christmas and Happy New Year · see you next week</p></div></footer>
+
+<script>
+(function(){
+  var STAGES=[
+    {id:'warm',name:'Resolution roulette',min:5,short:'Roulette'},
+    {id:'words',name:'Words you\'ll need',min:5,short:'Words'},
+    {id:'takes',name:'Hot takes',min:10,short:'Hot takes'},
+    {id:'numbers',name:'The numbers',min:4,short:'Numbers'},
+    {id:'sort',name:'Sort it out',min:7,short:'Sort'},
+    {id:'wrap',name:'Wrap-up',min:4,short:'Wrap-up'}
+  ];
+  var TOTAL=STAGES.reduce(function(a,s){return a+s.min*60},0);
+  var starts=[],acc=0;STAGES.forEach(function(s){starts.push(acc);acc+=s.min*60});
+  var $=function(id){return document.getElementById(id)};
+  var elapsed=0,timer=null,touched=false;
+
+  /* chips + track */
+  var chips=$('chips'),track=$('track');
+  STAGES.forEach(function(s,i){
+    var a=document.createElement('a');a.href='#'+s.id;a.className='chip';a.id='chip'+i;
+    a.innerHTML=s.short+'<b>'+s.min+'′</b>';
+    a.addEventListener('click',function(e){e.preventDefault();document.getElementById(s.id).scrollIntoView({behavior:'smooth',block:'start'})});
+    chips.appendChild(a);
+    var seg=document.createElement('div');seg.className='seg';seg.style.flex=s.min;seg.innerHTML='<i id="seg'+i+'"></i>';track.appendChild(seg);
+  });
+
+  function fmt(sec){sec=Math.max(0,Math.ceil(sec));var m=Math.floor(sec/60),s=sec%60;return (m<10?'0':'')+m+':'+(s<10?'0':'')+s}
+  function stageAt(t){var i=0;for(var k=0;k<starts.length;k++){if(t>=starts[k])i=k}return i}
+
+  function render(){
+    var left=TOTAL-elapsed,done=elapsed>=TOTAL;
+    $('digits').textContent=fmt(left);$('mini').textContent=fmt(left);
+    var cur=stageAt(Math.min(elapsed,TOTAL-1));
+    STAGES.forEach(function(s,i){
+      var f=Math.min(1,Math.max(0,(elapsed-starts[i])/(s.min*60)));
+      $('seg'+i).style.width=(f*100)+'%';
+      var active=touched&&!done&&i===cur;
+      $('chip'+i).classList.toggle('now',active);
+      document.getElementById(s.id).classList.toggle('live',active);
+    });
+    if(done){$('nowline').textContent='Time! Merry Christmas, everyone.';}
+    else if(!touched){$('nowline').textContent='Press start when everyone is here.';}
+    else{var sl=starts[cur]+STAGES[cur].min*60-elapsed;$('nowline').textContent='Now: '+STAGES[cur].name+' · '+fmt(sl)+' left in this stage';}
+    $('start').textContent=timer?'Pause':(touched&&!done?'Resume':'Start session');
+  }
+  function tick(){elapsed++;if(elapsed>=TOTAL){elapsed=TOTAL;stop()}render()}
+  function stop(){if(timer){clearInterval(timer);timer=null}}
+  $('start').addEventListener('click',function(){
+    if(elapsed>=TOTAL){elapsed=0}
+    if(timer){stop()}else{touched=true;timer=setInterval(tick,1000)}
+    render();
+  });
+  $('next').addEventListener('click',function(){
+    touched=true;var c=stageAt(Math.min(elapsed,TOTAL-1));
+    if(c<STAGES.length-1){elapsed=starts[c+1];var el=document.getElementById(STAGES[c+1].id);el.scrollIntoView({behavior:'smooth',block:'start'})}
+    else{elapsed=TOTAL;stop()}
+    render();
+  });
+  $('reset').addEventListener('click',function(){stop();elapsed=0;touched=false;render()});
+
+  /* roulette */
+  var QS=[
+    'Which resolution did you make and drop by February?',
+    'If you could change one thing in your routine tomorrow, what would it be?',
+    'Describe your year in three words.',
+    'Are you a Jan 1 planner or a Dec 31 survivor?',
+    'What habit did you start on a random Tuesday?',
+    'Who reinvented themselves and you admired it?',
+    'What would you never change about yourself?',
+    'What is your 2027 theme song?',
+    'What is the best gift you ever got, and the worst?',
+    'Which holiday tradition would you never give up?',
+    'What was your best glow-up moment?',
+    'What is the most useless thing you ever promised yourself?'
+  ];
+  var spinning=false,last=-1;
+  $('spin').addEventListener('click',function(){
+    if(spinning)return;spinning=true;var n=0,sp=$('spinner');sp.classList.add('go');
+    var iv=setInterval(function(){
+      var r=Math.floor(Math.random()*QS.length);$('q').textContent=QS[r];n++;
+      if(n>=12){clearInterval(iv);var f;do{f=Math.floor(Math.random()*QS.length)}while(f===last);last=f;$('q').textContent=QS[f];sp.classList.remove('go');spinning=false}
+    },80);
+  });
+
+  /* flip cards */
+  var WORDS=[
+    ['fresh start','a chance to begin again','Mondays feel like a fresh start.'],
+    ['glow-up','a big positive change in how you look or feel','Her glow-up this year was unreal.'],
+    ['turn over a new leaf','start behaving in a better way','He turned over a new leaf and quit snoozing.'],
+    ['stick to it','keep going even when it gets hard','I can\'t stick to any diet for a week.'],
+    ['burn out','get exhausted from too much effort','She burned out trying to change everything at once.'],
+    ['quick fix','an easy answer that does not last','A new planner is not a quick fix for procrastination.'],
+    ['back to square one','at the very beginning again','I skipped three workouts and I\'m back to square one.'],
+    ['lock in','focus hard on a goal (slang)','Okay, it\'s exam season, time to lock in.'],
+    ['festive','full of holiday joy and fun','The whole street looks festive tonight.'],
+    ['resolution','a firm promise to yourself, often made at New Year','My resolution is to sleep more.'],
+    ['cosy','warm, comfortable and relaxed','We stayed in, cosy under blankets.'],
+    ['give it a go','try something new','Why not give it a go this year?']
+  ];
+  var cards=$('cards');
+  WORDS.forEach(function(w){
+    var b=document.createElement('button');b.type='button';b.className='flip';b.setAttribute('aria-pressed','false');
+    b.innerHTML='<span class="front"><span class="w">'+w[0]+'</span></span><span class="back"><span class="def">'+w[1]+'</span><br><span class="ex">“'+w[2]+'”</span></span><span class="hint mono">tap to flip</span>';
+    b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true')});
+    cards.appendChild(b);
+  });
+
+  /* hot takes */
+  var TAKES=[
+    ['"Reinventing yourself" is just a rebrand with a ring light.','Which part of you can really be rebranded, and which part stays?'],
+    ['January 1st is a fake deadline. Real change starts on a random Tuesday.','Does the date matter if you really want to change?'],
+    ['"New year, new me" is pressure, not motivation.','Who is putting that pressure on you: friends, social media, or you?'],
+    ['You don\'t need a new you. You need better habits.','What is the difference between a habit and an identity?'],
+    ['People who reinvent themselves are brave. The rest are just scared of change.','Is staying the same ever a good choice?'],
+    ['A fresh start works better with friends watching.','Would you share your resolution in this room? Why or why not?'],
+    ['The best resolution is to enjoy the holidays and plan nothing.','When is rest more useful than a plan?'],
+    ['Christmas is for reflecting. January is for acting.','Do you need a quiet moment before you can really change something?']
+  ];
+  var tl=$('takelist');
+  TAKES.forEach(function(t,i){
+    var c=document.createElement('div');c.className='take';
+    c.innerHTML='<h3>'+t[0]+'</h3>'+
+      '<div class="votes"><button class="vote" type="button" data-k="a">Agree<span class="n">0</span></button><button class="vote" type="button" data-k="d">Disagree<span class="n">0</span></button></div>'+
+      '<div class="split" aria-hidden="true"><i class="a" style="width:50%"></i><i class="d" style="width:50%"></i></div>'+
+      '<p class="why" aria-live="polite"></p>'+
+      '<button class="ghost" type="button">Why? (follow-up question)</button>';
+    var cnt={a:0,d:0};
+    c.querySelectorAll('.vote').forEach(function(v){
+      v.addEventListener('click',function(){
+        cnt[v.dataset.k]++;v.querySelector('.n').textContent=cnt[v.dataset.k];
+        var tot=cnt.a+cnt.d;c.querySelector('.split .a').style.width=(cnt.a/tot*100)+'%';c.querySelector('.split .d').style.width=(cnt.d/tot*100)+'%';
+      });
+    });
+    var why=c.querySelector('.why'),g=c.querySelector('.ghost');
+    g.addEventListener('click',function(){var open=why.textContent!=='';why.textContent=open?'':t[1];g.textContent=open?'Why? (follow-up question)':'Hide question'});
+    tl.appendChild(c);
+  });
+
+  /* sort game */
+  var ITEMS=['Change your whole personality','Move to a new city','Drink more water','Delete the social apps','Change your style','Quit your job','Learn one new skill','Wake up at 5am','Say no more often','Make a new account with a new aesthetic','Start a gratitude journal','Do a dry January'];
+  var cs=$('chipset');
+  function counts(){
+    var n=0,o=0,w=0;cs.querySelectorAll('.sortchip').forEach(function(c){var s=c.dataset.s;if(s==='over')o++;else if(s==='worth')w++;else n++});
+    $('cn').textContent=n;$('co').textContent=o;$('cw').textContent=w;
+  }
+  ITEMS.forEach(function(t){
+    var b=document.createElement('button');b.type='button';b.className='sortchip';b.dataset.s='none';b.textContent=t;
+    b.addEventListener('click',function(){var s=b.dataset.s;b.dataset.s=s==='none'?'over':(s==='over'?'worth':'none');counts()});
+    cs.appendChild(b);
+  });
+  counts();
+
+  /* wrap-up wall */
+  var wall=[],tk=$('tickets');
+  function drawWall(){
+    tk.innerHTML='';
+    if(!wall.length){var e=document.createElement('p');e.className='empty';e.textContent='The wall is empty. Add the first tiny plan above.';tk.appendChild(e);return}
+    wall.forEach(function(txt,i){
+      var d=document.createElement('div');d.className='ticket';
+      var inner=document.createElement('div');var sm=document.createElement('small');sm.textContent='Gift to myself · 2027';var sp=document.createElement('span');sp.textContent=txt;
+      inner.appendChild(sm);inner.appendChild(sp);
+      var x=document.createElement('button');x.type='button';x.setAttribute('aria-label','Remove');x.textContent='×';
+      x.addEventListener('click',function(){wall.splice(i,1);drawWall()});
+      d.appendChild(inner);d.appendChild(x);tk.appendChild(d);
+    });
+  }
+  drawWall();
+  $('form').addEventListener('submit',function(e){
+    e.preventDefault();var v=$('plan').value.trim();if(!v)return;wall.push(v);$('plan').value='';drawWall();
+  });
+
+  /* weekly challenge */
+  var CH=['Send the message you have been putting off.','Take a 10-minute walk after lunch, three days this week.','Say yes to one new thing, even a small one.','Learn five new English words and use each one in a real sentence.','Give someone a compliment in English.','Go to bed 30 minutes earlier, twice this week.','Write down one thing you are proud of from this year.','Call a friend instead of texting.'],lastc=-1;
+  $('chalbtn').addEventListener('click',function(){var i;do{i=Math.floor(Math.random()*CH.length)}while(i===lastc);lastc=i;$('chal').textContent=CH[i];$('chalbtn').textContent='Another one'});
+
+  /* final vote */
+  var FIN=[['Overrated','a'],['It depends','b'],['Underrated','c']],fc={a:0,b:0,c:0},fv=$('final');
+  FIN.forEach(function(f){
+    var b=document.createElement('button');b.type='button';b.className='vote';b.innerHTML=f[0]+'<span class="n">0</span>';
+    b.addEventListener('click',function(){fc[f[1]]++;b.querySelector('.n').textContent=fc[f[1]]});
+    fv.appendChild(b);
+  });
+
+  render();
+})();
+</script>
+
+</body></html>
