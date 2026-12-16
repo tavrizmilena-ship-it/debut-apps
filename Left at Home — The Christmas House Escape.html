@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Left at Home — The Christmas House Escape</title>
+<meta name="claude:search" content="An illustrated point-and-click Christmas adventure game. You are a kid left alone in a snowy brick house on Christmas Eve: explore the living room, kitchen, basement, bedroom and front hall, collect objects, solve English riddles and codes, and secure the house before two suspicious men return. Warm burgundy, pine green and gold storybook art with falling snow, an inventory, hints and a final score.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Lora:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--wine:#5a1220;--wine2:#3a0b15;--pine:#12301f;--pine2:#0b2016;--red:#b3202a;--gold:#d2ab55;--gold2:#a8803f;--cream:#f3e7cf;--paper:#f6ecd6;--ink:#22140f;--night:#070b16;
+--display:'Alfa Slab One',Rockwell,'Roboto Slab',Georgia,serif;--body:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--serif:'Lora',Georgia,serif;--hh:64px;--fh:104px}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--night);color:var(--cream);font:16px/1.5 var(--body);overflow:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+svg{display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* film grain + vignette over everything */
+#grain{position:fixed;inset:-50%;pointer-events:none;z-index:60;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:4}
+
+/* ---------- INTRO ---------- */
+#intro,#end{position:fixed;inset:0;z-index:20;overflow:hidden;background:var(--night)}
+#intro .cam,#end .cam{position:absolute;inset:0;transform-origin:50% 74%;animation:push 26s cubic-bezier(.25,.1,.25,1) forwards}
+#intro .cam svg,#end .cam svg{width:100%;height:100%}
+@keyframes push{from{transform:scale(1.02)}to{transform:scale(1.16)}}
+#intro.go .cam{animation:none;transition:transform 2.2s cubic-bezier(.6,0,.2,1),filter 2.2s;transform:scale(4.2);filter:brightness(1.8) sepia(.4)}
+#intro.go .title,#intro.go .sign,#intro.go .cta{opacity:0;transform:translateY(-20px);transition:all .9s}
+#intro .shade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(7,11,22,0) 30%,rgba(7,11,22,.75) 100%),linear-gradient(rgba(7,11,22,.55),rgba(7,11,22,0) 45%)}
+#intro .title{position:absolute;left:0;right:0;top:max(5vh,28px);text-align:center;padding:0 20px;z-index:3}
+.logo{margin:0;font:400 clamp(50px,9.6vw,122px)/.86 var(--display);color:var(--cream);letter-spacing:.01em;text-shadow:0 1px 0 #e7cfa0,0 2px 0 #b3202a,0 4px 0 #8c1520,0 6px 0 #6a0f18,0 8px 0 #4c0a12,0 14px 30px rgba(0,0,0,.6)}
+.logo span{display:block;font-size:.52em;line-height:1;margin-bottom:.06em;color:var(--gold);text-shadow:0 2px 0 #6a0f18,0 4px 0 #4c0a12,0 8px 20px rgba(0,0,0,.6)}
+.logo .w{display:block;opacity:0;transform:translateY(24px) scale(.96);animation:rise 1.4s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.sub{font:italic 500 clamp(19px,2.4vw,30px)/1.2 var(--serif);color:var(--cream);margin:.5em 0 0;opacity:0;animation:fadein 1.2s 1.6s forwards}
+.tag{font-size:clamp(15px,1.5vw,18px);color:#e9dcc2;max-width:34em;margin:.9em auto 0;opacity:0;animation:fadein 1.2s 2.3s forwards}
+@keyframes fadein{to{opacity:1}}
+.cta{position:absolute;left:0;right:0;bottom:max(64px,9vh);z-index:3;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:clamp(18px,3vh,30px);opacity:0;animation:fadein 1s 3s forwards}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 30px;background:var(--red);color:#fff7e8;font:700 16px/1 var(--body);letter-spacing:.06em;border-radius:3px;box-shadow:0 0 0 1px rgba(255,220,160,.35) inset,0 10px 30px rgba(179,32,42,.45),0 2px 0 #6a0f18;transition:transform .25s,box-shadow .25s,background .25s}
+.btn:hover{transform:translateY(-2px);background:#c8262f;box-shadow:0 0 0 1px rgba(255,220,160,.5) inset,0 16px 40px rgba(179,32,42,.6),0 2px 0 #6a0f18}
+.btn:active{transform:translateY(1px) scale(.98)}
+.btn.ghost{background:rgba(10,14,26,.55);box-shadow:0 0 0 1px rgba(243,231,207,.35) inset}
+.btn.ghost:hover{background:rgba(10,14,26,.8)}
+.btn.small{min-height:44px;padding:0 18px;font-size:14px}
+.sign{position:absolute;left:0;right:0;bottom:16px;text-align:center;z-index:3;font-size:13px;color:rgba(243,231,207,.7);letter-spacing:.02em}
+.sign b{font-family:var(--display);font-weight:400;letter-spacing:.12em;color:var(--cream);font-size:13px;margin-right:.5em}
+
+/* ---------- GAME ---------- */
+#game{position:fixed;inset:0;z-index:10;opacity:0;transition:opacity 1.4s;pointer-events:none}
+#game.on{opacity:1;pointer-events:auto}
+#stage{position:absolute;inset:0;background:#000;--mx:0;--my:0}
+.scene{position:absolute;inset:0;opacity:0;transform:scale(1.06);transition:opacity 1s ease,transform 1.6s cubic-bezier(.2,.7,.1,1);pointer-events:none;overflow:hidden}
+.scene.active{opacity:1;transform:none;pointer-events:auto}
+.scene.out{opacity:0;transform:scale(.94)}
+.scene svg{width:100%;height:100%}
+.px1{transform:translate(calc(var(--mx) * -6px),calc(var(--my) * -4px));transition:transform .6s ease-out}
+.px2{transform:translate(calc(var(--mx) * -16px),calc(var(--my) * -8px));transition:transform .6s ease-out}
+.hot{cursor:pointer;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.hot:hover,.hot:focus-visible{filter:url(#fGlow);transform:translateY(-3px)}
+.hot:focus{outline:none}
+.ring{fill:none;stroke:#ffd98a;stroke-width:3;animation:ring 1.6s ease-out 3;pointer-events:none;transform-box:fill-box;transform-origin:center}
+@keyframes ring{from{opacity:.9;transform:scale(.4)}to{opacity:0;transform:scale(1.5)}}
+.tw{animation:tw 2.6s ease-in-out infinite}
+@keyframes tw{50%{opacity:.25}}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick .9s ease-in-out infinite alternate}
+.flame.b{animation-duration:1.3s;animation-delay:-.4s}.flame.c{animation-duration:.7s;animation-delay:-.2s}
+@keyframes flick{0%{transform:scale(1,1) skewX(0)}50%{transform:scale(.94,1.08) skewX(3deg)}100%{transform:scale(1.04,.92) skewX(-3deg)}}
+.glow{animation:breathe 3s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.7}}
+.flake{animation:fall linear infinite}
+@keyframes fall{from{transform:translateY(-40px)}to{transform:translateY(380px)}}
+.smoke{animation:smoke 6s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes smoke{0%{opacity:0;transform:translate(0,0) scale(.6)}20%{opacity:.35}100%{opacity:0;transform:translate(40px,-140px) scale(2.2)}}
+.sec{transform-origin:1330px 150px;animation:spin 60s steps(60) infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sweep{animation:sweep 3.2s ease-in-out infinite}
+@keyframes sweep{0%{transform:translateX(-500px)}60%,100%{transform:translateX(700px)}}
+.siren{animation:siren .8s steps(1) infinite}
+@keyframes siren{50%{opacity:0}}
+.siren.b{animation-delay:.4s}
+.jingle{transform-box:fill-box;transform-origin:50% 0;animation:jingle .25s ease-in-out 8 alternate}
+@keyframes jingle{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+[data-show]{transition:opacity .8s}
+.hide{display:none}
+#dark{transition:opacity 1.2s}
+
+/* HUD */
+#hud-top{position:absolute;left:0;right:0;top:0;z-index:5;display:flex;align-items:flex-start;gap:16px;padding:12px 16px 30px;background:linear-gradient(rgba(5,7,14,.85),rgba(5,7,14,.45) 60%,rgba(5,7,14,0));pointer-events:none}
+#hud-top>*{pointer-events:auto}
+.mark{font:400 19px/1 var(--display);color:var(--cream);white-space:nowrap;padding-top:8px;text-shadow:0 2px 0 #6a0f18}
+.mark small{display:block;font:italic 500 12px/1.2 var(--serif);color:var(--gold);margin-top:3px;text-shadow:none}
+#mission{flex:1;max-width:620px;margin:0 auto;background:rgba(14,10,10,.62);border:1px solid rgba(210,171,85,.35);border-radius:3px;padding:8px 14px 10px;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.stage-row{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--gold);font-weight:700}
+.pips{display:flex;gap:4px}
+.pips i{width:18px;height:4px;background:rgba(243,231,207,.2);border-radius:2px;transition:background .6s}
+.pips i.on{background:var(--gold)}.pips i.now{background:#fff1cf;box-shadow:0 0 8px #ffd98a}
+#mtext{margin:3px 0 0;font-size:15.5px;line-height:1.35;color:#fff7e6}
+#mtext.flash{animation:mflash 1.6s}
+@keyframes mflash{0%{color:#ffd98a;transform:translateY(4px);opacity:0}100%{opacity:1}}
+.tools{display:flex;gap:8px}
+.tool{display:grid;place-items:center;min-width:44px;height:44px;padding:0 12px;border-radius:3px;background:rgba(14,10,10,.62);border:1px solid rgba(243,231,207,.25);font-size:14px;font-weight:700;gap:2px;transition:background .2s,border-color .2s}
+.tool:hover{background:rgba(90,18,32,.85);border-color:var(--gold)}
+.tool svg{width:20px;height:20px}
+.tool[aria-pressed=true]{border-color:var(--gold);color:#ffe2a0}
+#timer{position:absolute;left:50%;top:calc(var(--hh) + 40px);transform:translateX(-50%);z-index:5;background:rgba(90,18,32,.9);border:1px solid var(--gold);padding:6px 16px;border-radius:3px;font-weight:700;font-size:15px;display:none;gap:10px;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+#timer.on{display:flex}
+#timer b{font:400 22px/1 var(--display);color:#ffe2a0;font-variant-numeric:tabular-nums}
+
+#hud-bot{position:absolute;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:flex-end;gap:18px;padding:34px 16px 10px;background:linear-gradient(rgba(5,7,14,0),rgba(5,7,14,.7) 45%,rgba(5,7,14,.92));pointer-events:none}
+#hud-bot>*{pointer-events:auto}
+/* house map */
+.map{width:232px;flex:none}
+.map .roof{height:16px;margin:0 22px;background:linear-gradient(to top right,transparent 49%,rgba(210,171,85,.55) 50%,transparent 53%) left/50% 100% no-repeat,linear-gradient(to top left,transparent 49%,rgba(210,171,85,.55) 50%,transparent 53%) right/50% 100% no-repeat}
+.map .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;border:1px solid rgba(210,171,85,.45);padding:3px;background:rgba(14,10,10,.55);border-radius:2px}
+.room{position:relative;min-height:28px;font-size:12.5px;font-weight:700;border-radius:2px;background:rgba(243,231,207,.08);color:#f3e7cf;display:flex;align-items:center;justify-content:center;gap:4px;transition:background .3s,color .3s;padding:0 4px;white-space:nowrap}
+.room:hover{background:rgba(210,171,85,.25)}
+.room.cur{background:var(--gold);color:#2a1408}
+.room.lock{color:rgba(243,231,207,.45);background:rgba(0,0,0,.35)}
+.room.lock svg{width:11px;height:11px;flex:none}
+.room.new{animation:newroom 1.4s 3}
+@keyframes newroom{50%{box-shadow:0 0 0 2px #ffd98a,0 0 16px #ffd98a}}
+.room.r-bedroom,.room.r-basement{grid-column:1/-1}
+.map .lbl{display:flex;justify-content:space-between;font-size:11.5px;color:rgba(243,231,207,.6);margin-top:3px}
+/* inventory */
+.bag{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.bag .lbl{font-size:12.5px;color:rgba(243,231,207,.7);font-weight:500}
+#inv{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.slot{width:58px;height:58px;border-radius:3px;background:rgba(14,10,10,.6);border:1px solid rgba(210,171,85,.3);display:grid;place-items:center;position:relative;transition:transform .25s,border-color .25s,background .25s}
+.slot.full:hover{transform:translateY(-3px);border-color:var(--gold);background:rgba(90,18,32,.7)}
+.slot svg{width:44px;height:44px}
+.slot.arr svg{opacity:0}
+.slot.pop{animation:pop .5s}
+@keyframes pop{40%{transform:scale(1.18);border-color:#ffd98a;box-shadow:0 0 20px #ffd98a}}
+.slot:empty::after{content:"";width:6px;height:6px;border-radius:50%;background:rgba(210,171,85,.18)}
+.side{width:232px;flex:none;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+#stars{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#ffe2a0}
+#stars svg{width:18px;height:18px}
+#stars .off{opacity:.22}
+.foot{font-size:11.5px;color:rgba(243,231,207,.55);line-height:1.35}
+.foot b{display:block;font:400 12px/1.3 var(--display);letter-spacing:.14em;color:rgba(243,231,207,.85)}
+.fly{position:fixed;z-index:70;width:56px;height:56px;pointer-events:none;filter:drop-shadow(0 0 12px #ffd98a)}
+.fly svg{width:100%;height:100%}
+
+/* dialog */
+#dlg{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center;padding:0 14px calc(var(--fh) + 16px);background:rgba(4,6,12,.28);opacity:0;pointer-events:none;transition:opacity .35s}
+#dlg.on{opacity:1;pointer-events:auto}
+.card{position:relative;width:min(640px,100%);max-height:calc(100vh - var(--fh) - var(--hh) - 30px);overflow:auto;background:linear-gradient(#f8efdc,#efe1c3);color:var(--ink);border-radius:3px;padding:22px 24px 20px;box-shadow:0 0 0 1px #c9a861,0 0 0 5px rgba(90,18,32,.95),0 0 0 6px #c9a861,0 30px 80px rgba(0,0,0,.7);transform:translateY(24px) scale(.98);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+#dlg.on .card{transform:none}
+.card h3{margin:0 40px 6px 0;font:400 24px/1.1 var(--display);color:var(--wine)}
+.card .row{display:flex;gap:16px;align-items:flex-start}
+.card .ico{width:72px;height:72px;flex:none;background:rgba(90,18,32,.08);border-radius:3px;display:grid;place-items:center}
+.card .ico svg{width:60px;height:60px}
+.card p{margin:.4em 0;font-size:16.5px;line-height:1.55}
+.card .x{position:absolute;right:10px;top:10px;width:44px;height:44px;display:grid;place-items:center;font-size:26px;color:var(--wine);border-radius:3px}
+.card .x:hover{background:rgba(90,18,32,.1)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.acts .btn{min-height:46px;padding:0 20px;font-size:14px;letter-spacing:.04em}
+.acts .btn.ghost{background:transparent;color:var(--wine);box-shadow:0 0 0 1px rgba(90,18,32,.45) inset}
+.acts .btn.ghost:hover{background:rgba(90,18,32,.08)}
+.use{margin-top:12px;padding-top:12px;border-top:1px dashed rgba(90,18,32,.3)}
+.use .lab{font-size:13.5px;font-weight:700;color:var(--wine);margin-bottom:6px}
+.use .items{display:flex;gap:8px;flex-wrap:wrap}
+.ub{display:flex;align-items:center;gap:6px;min-height:46px;padding:4px 12px 4px 6px;border-radius:3px;background:#fff8ea;box-shadow:0 0 0 1px rgba(90,18,32,.3) inset;font-size:14px;font-weight:700;color:var(--ink);transition:background .2s,transform .2s}
+.ub:hover{background:#fff;transform:translateY(-2px);box-shadow:0 0 0 1px var(--red) inset}
+.ub svg{width:36px;height:36px}
+.ub.bad{animation:nope .45s}
+@keyframes nope{30%{transform:translateX(-4px)}60%{transform:translateX(4px)}}
+.fb{margin-top:10px;font-size:15px;font-weight:700;min-height:1.4em}
+.fb.ok{color:#1e6b3a}.fb.no{color:#9b1c24}
+.paper{background:repeating-linear-gradient(#fffaf0 0 27px,#d7e3ee 27px 28px);padding:10px 18px 12px 46px;margin:6px 0;border-radius:2px;box-shadow:0 2px 0 #e2d3b4,0 8px 20px rgba(60,30,10,.15);position:relative;font:500 16.5px/28px var(--serif);color:#2a1a14}
+.paper::before{content:"";position:absolute;left:32px;top:0;bottom:0;width:1px;background:#e5a3a3}
+.paper p{margin:0 0 0;font-size:16.5px;line-height:28px}
+.paper.yellow{background:repeating-linear-gradient(#fbe9a0 0 27px,#ecd27a 27px 28px)}
+.paper.yellow::before{display:none}
+.paper.yellow{padding-left:18px}
+.paper .sig{text-align:right;font-style:italic}
+.hint{background:#fff8ea;border-left:3px solid var(--gold2);padding:8px 12px;margin:8px 0;font-size:16px}
+.hint b{color:var(--wine)}
+/* dial pad */
+.pad{display:grid;grid-template-columns:repeat(3,64px);gap:8px;justify-content:center;margin:10px 0}
+.pad button{height:52px;border-radius:3px;background:#2b2521;color:#f3e7cf;font:400 22px/1 var(--display);box-shadow:0 3px 0 #120e0c;transition:transform .1s}
+.pad button:active{transform:translateY(2px);box-shadow:0 1px 0 #120e0c}
+.screen{background:#1d2a1f;color:#b6f3a2;font:400 26px/1 var(--display);letter-spacing:.2em;text-align:center;padding:12px;border-radius:3px;min-height:52px;box-shadow:inset 0 2px 8px rgba(0,0,0,.6)}
+/* lock */
+.lock{display:flex;justify-content:center;gap:10px;margin:12px 0 4px}
+.dial{display:flex;flex-direction:column;align-items:center;gap:4px;background:#2e2722;padding:8px 6px;border-radius:3px;box-shadow:inset 0 0 0 1px #6b5a3d}
+.dial .sym{width:40px;height:40px;color:#b8ffe0}
+.dial .sym svg{width:100%;height:100%}
+.dial button{width:52px;height:40px;color:#f3e7cf;font-size:18px;border-radius:2px;background:#463a30}
+.dial button:hover{background:#5a1220}
+.dial output{display:block;width:52px;height:52px;background:linear-gradient(#e9d6a7,#b89355);color:#2a1408;font:400 30px/52px var(--display);text-align:center;border-radius:2px;transition:transform .2s}
+.dial output.roll{animation:roll .25s}
+@keyframes roll{from{transform:translateY(-8px);opacity:.3}}
+.wiggle{animation:wig .5s}
+@keyframes wig{25%{transform:rotate(-2deg)}75%{transform:rotate(2deg)}}
+#toast{position:fixed;left:50%;top:calc(var(--hh) + 46px);transform:translate(-50%,-10px);z-index:45;background:rgba(18,48,31,.95);border:1px solid var(--gold);color:#fff3d6;padding:9px 18px;border-radius:3px;font-weight:700;font-size:14.5px;opacity:0;transition:all .4s;pointer-events:none;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#swipe{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;background:rgba(5,7,14,.75);padding:10px 16px;border-radius:3px;font-size:14px;font-weight:700;pointer-events:none;opacity:0;transition:opacity .6s;display:none}
+#fade{position:fixed;inset:0;z-index:30;background:#000;opacity:0;pointer-events:none;transition:opacity .6s}
+#fade.on{opacity:.75}
+#fade.white{background:#ffe9b8}
+
+/* ---------- END ---------- */
+#end{display:none;z-index:25}
+#end.on{display:block;animation:fadein 2s both;opacity:0}
+#end .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,11,22,.15),rgba(7,11,22,.15) 40%,rgba(7,11,22,.88) 68%)}
+.endbox{position:absolute;right:max(4vw,16px);top:50%;transform:translateY(-50%);width:min(500px,92vw);z-index:5;max-height:calc(100vh - 40px);overflow:auto;padding:6px 4px}
+.endbox h2{margin:0;font:400 clamp(40px,5.4vw,66px)/1 var(--display);color:var(--cream);text-shadow:0 2px 0 #b3202a,0 4px 0 #6a0f18,0 10px 30px rgba(0,0,0,.6)}
+.endbox .lead{font:italic 500 clamp(18px,1.7vw,22px)/1.45 var(--serif);color:#fff3d6;margin:14px 0 8px}
+.endbox .note{color:#e7d8bb;font-size:15.5px;margin:0 0 18px}
+.score{display:flex;align-items:baseline;gap:14px;border-top:1px solid rgba(210,171,85,.5);padding-top:14px}
+.score b{font:400 64px/1 var(--display);color:#ffe2a0;font-variant-numeric:tabular-nums}
+.score span{font-weight:700;color:var(--gold);font-size:17px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0 20px}
+.stat{background:rgba(14,10,10,.6);border:1px solid rgba(210,171,85,.3);border-radius:3px;padding:10px 12px}
+.stat small{display:block;color:rgba(243,231,207,.7);font-size:13px}
+.stat strong{font:400 24px/1.2 var(--display);color:#fff3d6}
+.bar{height:4px;background:rgba(243,231,207,.15);border-radius:2px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width 1.6s cubic-bezier(.2,.8,.2,1) .6s}
+#end .sign{text-align:right;right:max(4vw,16px);left:auto}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:1100px){.map,.side{width:200px}.mark small{display:none}}
+@media (max-width:860px){
+  :root{--hh:108px;--fh:150px}
+  #hud-top{flex-wrap:wrap;padding:8px 10px 18px;gap:8px}
+  .mark{order:1;font-size:16px;padding-top:12px}
+  .tools{order:2;margin-left:auto}
+  #mission{order:3;flex-basis:100%;max-width:none;padding:6px 10px 8px}
+  #mtext{font-size:14.5px}
+  #hud-bot{flex-wrap:wrap;gap:8px 12px;padding:24px 10px 8px}
+  .bag{order:1;flex-basis:100%}
+  .map{order:2;width:auto;flex:1}
+  .side{order:3;width:auto;flex:none;max-width:44%}
+  .slot{width:48px;height:48px}.slot svg{width:36px;height:36px}
+  .foot span{display:none}
+  .map .lbl,.bag .lbl{display:none}.map .roof{height:10px}.room{min-height:26px}
+  #stars span{display:none}#stars svg{width:15px;height:15px}
+}
+@media (max-aspect-ratio:1/1){
+  #stage{top:var(--hh);bottom:var(--fh)}
+  #hud-top{background:#090a12;padding-bottom:8px}
+  #hud-bot{background:#090a12;padding-top:8px}
+  .scene{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain}
+  .scene::-webkit-scrollbar{display:none}
+  .scene svg{width:auto;height:100%;aspect-ratio:16/9;max-width:none}
+  #swipe{display:block}
+  #dlg{padding-bottom:10px;align-items:flex-end}
+  .card{max-height:78vh;padding:18px 16px 16px}
+  .card .ico{width:56px;height:56px}.card .ico svg{width:46px;height:46px}
+  #timer{top:calc(var(--hh) + 8px)}
+  #end .shade{background:linear-gradient(rgba(7,11,22,.1),rgba(7,11,22,.6) 35%,rgba(7,11,22,.94) 60%)}
+  .endbox{top:auto;bottom:40px;transform:none;left:50%;right:auto;translate:-50% 0;max-height:calc(100vh - 70px)}
+  .score b{font-size:48px}
+}
+@media (max-width:420px){.pad{grid-template-columns:repeat(3,58px)}.dial button,.dial output{width:44px}.lock{gap:6px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.2s!important}.px1,.px2{transform:none!important}#grain{display:none}}
+</style>
+</head>
+<body>
+<div id="grain"></div>
+<canvas id="snow"></canvas>
+
+<!-- shared SVG defs -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<filter id="fGlow" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b"/><feColorMatrix in="b" type="matrix" values="1 0 0 0 .55  0 1 0 0 .42  0 0 1 0 .1  0 0 0 1.1 0" result="c"/><feMerge><feMergeNode in="c"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="fBlur"><feGaussianBlur stdDeviation="14"/></filter>
+<filter id="fSoft"><feGaussianBlur stdDeviation="3"/></filter>
+<filter id="fNeon" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<linearGradient id="gNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1430"/><stop offset=".7" stop-color="#22345e"/><stop offset="1" stop-color="#5a6f96"/></linearGradient>
+<linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#03060f"/><stop offset=".55" stop-color="#0f1a38"/><stop offset="1" stop-color="#2a3a64"/></linearGradient>
+<linearGradient id="gSnow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9c6dc"/><stop offset="1" stop-color="#e9eef6"/></linearGradient>
+<radialGradient id="gWarm"><stop offset="0" stop-color="#ffd27d" stop-opacity=".75"/><stop offset=".45" stop-color="#ff9e45" stop-opacity=".25"/><stop offset="1" stop-color="#ff7a20" stop-opacity="0"/></radialGradient>
+<radialGradient id="gWarmSoft"><stop offset="0" stop-color="#ffcf80" stop-opacity=".35"/><stop offset="1" stop-color="#ffb050" stop-opacity="0"/></radialGradient>
+<radialGradient id="gWin" cx=".5" cy=".6" r=".7"><stop offset="0" stop-color="#ffe3a0"/><stop offset=".6" stop-color="#ffb556"/><stop offset="1" stop-color="#c86a26"/></radialGradient>
+<radialGradient id="gVig" cx=".5" cy=".45" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".72"/></radialGradient>
+<radialGradient id="gHole"><stop offset="0" stop-color="#000"/><stop offset=".55" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient>
+<radialGradient id="gMoon"><stop offset="0" stop-color="#444"/><stop offset="1" stop-color="#fff"/></radialGradient>
+<radialGradient id="gBlue"><stop offset="0" stop-color="#4f8bff" stop-opacity=".9"/><stop offset="1" stop-color="#4f8bff" stop-opacity="0"/></radialGradient>
+<radialGradient id="gRed"><stop offset="0" stop-color="#ff3b3b" stop-opacity=".9"/><stop offset="1" stop-color="#ff3b3b" stop-opacity="0"/></radialGradient>
+<linearGradient id="gTree" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f6a3e"/><stop offset="1" stop-color="#0e2c19"/></linearGradient>
+<linearGradient id="gWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b4127"/><stop offset="1" stop-color="#3e2414"/></linearGradient>
+<linearGradient id="gFridge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d8cba9"/><stop offset=".3" stop-color="#f1e6cb"/><stop offset="1" stop-color="#c9b993"/></linearGradient>
+<linearGradient id="gMetal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a3e44"/><stop offset=".5" stop-color="#5d636b"/><stop offset="1" stop-color="#2c2f34"/></linearGradient>
+<linearGradient id="gBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb8ff" stop-opacity=".35"/><stop offset="1" stop-color="#9fb8ff" stop-opacity="0"/></linearGradient>
+<linearGradient id="gHead" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff6d0" stop-opacity="0"/><stop offset=".5" stop-color="#fff6d0" stop-opacity=".85"/><stop offset="1" stop-color="#fff6d0" stop-opacity="0"/></linearGradient>
+<pattern id="pWall" width="44" height="44" patternUnits="userSpaceOnUse"><rect width="44" height="44" fill="#5a1622"/><rect width="7" height="44" fill="#4d121d"/><rect x="22" width="2" height="44" fill="#64202c"/><path d="M33 16l3 6-3 6-3-6z" fill="#b38a45" opacity=".45"/></pattern>
+<pattern id="pWall2" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#173726"/><path d="M20 8l5 12-5 12-5-12z" fill="#1e4530"/><circle cx="0" cy="0" r="2" fill="#c9a861" opacity=".4"/><circle cx="40" cy="40" r="2" fill="#c9a861" opacity=".4"/><circle cx="20" cy="20" r="1.4" fill="#c9a861" opacity=".35"/></pattern>
+<pattern id="pWall3" width="60" height="60" patternUnits="userSpaceOnUse"><rect width="60" height="60" fill="#b99863"/><rect width="30" height="60" fill="#c3a46e"/><circle cx="15" cy="30" r="3" fill="#d6bb86"/></pattern>
+<pattern id="pKitchen" width="50" height="50" patternUnits="userSpaceOnUse"><rect width="50" height="50" fill="#cdb98c"/><path d="M0 25h50" stroke="#c2ad7e" stroke-width="2"/></pattern>
+<pattern id="pTile" width="34" height="34" patternUnits="userSpaceOnUse"><rect width="34" height="34" fill="#efe6d0"/><rect width="34" height="34" fill="none" stroke="#c7b897" stroke-width="2"/></pattern>
+<pattern id="pCheck" width="100" height="100" patternUnits="userSpaceOnUse"><rect width="100" height="100" fill="#d8cbab"/><rect width="50" height="50" fill="#2a2420"/><rect x="50" y="50" width="50" height="50" fill="#2a2420"/></pattern>
+<pattern id="pFloor" width="180" height="34" patternUnits="userSpaceOnUse"><rect width="180" height="34" fill="#45281a"/><rect width="180" height="2" fill="#2a170d"/><rect x="60" y="0" width="2" height="34" fill="#2a170d"/><path d="M80 12h60M10 24h40" stroke="#563322" stroke-width="2"/></pattern>
+<pattern id="pBrick" width="48" height="24" patternUnits="userSpaceOnUse"><rect width="48" height="24" fill="#c9b8a0"/><rect x="1" y="1" width="46" height="10" fill="#7e2d22"/><rect x="-23" y="13" width="46" height="10" fill="#742a20"/><rect x="25" y="13" width="46" height="10" fill="#86332a"/></pattern>
+<pattern id="pStone" width="120" height="70" patternUnits="userSpaceOnUse"><rect width="120" height="70" fill="#1f242b"/><rect x="2" y="2" width="70" height="31" rx="4" fill="#2b313a"/><rect x="76" y="2" width="42" height="31" rx="4" fill="#272c34"/><rect x="2" y="37" width="40" height="31" rx="4" fill="#292f37"/><rect x="46" y="37" width="72" height="31" rx="4" fill="#2d333c"/></pattern>
+<pattern id="pPlaid" width="60" height="60" patternUnits="userSpaceOnUse"><rect width="60" height="60" fill="#8f1c25"/><rect y="20" width="60" height="14" fill="#1d4a2e" opacity=".8"/><rect x="20" width="14" height="60" fill="#1d4a2e" opacity=".8"/><rect y="45" width="60" height="3" fill="#e8c46a" opacity=".6"/><rect x="45" width="3" height="60" fill="#e8c46a" opacity=".6"/></pattern>
+<pattern id="pRug" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#7d1a24"/><path d="M0 20L20 0 40 20 20 40z" fill="#6a1520"/><circle cx="20" cy="20" r="3" fill="#c9a24a" opacity=".5"/></pattern>
+<symbol id="i-bell" viewBox="0 0 40 40"><path d="M20 4c-6.5 0-10.5 5-10.5 11.5v8L5 29h30l-4.5-5.5v-8C30.5 9 26.5 4 20 4z"/><circle cx="20" cy="33" r="4"/></symbol>
+<symbol id="i-star" viewBox="0 0 40 40"><path d="M20 3l5.1 10.9 11.9 1.4-8.8 8.1 2.4 11.8L20 29.3 9.4 35.2l2.4-11.8-8.8-8.1 11.9-1.4z"/></symbol>
+<symbol id="i-gift" viewBox="0 0 40 40"><path d="M7 18h26v18H7zM4 11h32v7H4z"/><path d="M20 11c-2.5-6-10-7.5-10-3s7.5 3 10 3zm0 0c2.5-6 10-7.5 10-3s-7.5 3-10 3z"/></symbol>
+<symbol id="i-tree" viewBox="0 0 40 40"><path d="M20 2l8.5 10.5h-4.5l7.5 9.5h-4.5l8 10H5l8-10H8.5L16 12.5h-4.5z"/><path d="M17 32h6v6h-6z"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0110 0v3h1.5A1.5 1.5 0 0120 11.5v9a1.5 1.5 0 01-1.5 1.5h-13A1.5 1.5 0 014 20.5v-9A1.5 1.5 0 015.5 10zm2.5 0h5V7a2.5 2.5 0 00-5 0z" fill="currentColor"/></symbol>
+</defs>
+</svg>
+
+<!-- INTRO -->
+<section id="intro" aria-label="Title screen">
+  <div class="cam" id="introCam"></div>
+  <div class="shade"></div>
+  <div class="title">
+    <h1 class="logo"><span class="w" style="animation-delay:.3s">Left at</span><span class="w" style="animation-delay:.75s;font-size:1em;color:var(--cream)">HOME</span></h1>
+    <p class="sub">The Christmas House Escape</p>
+    <p class="tag">It's Christmas Eve. And somehow, you're the only one at home.</p>
+  </div>
+  <div class="cta">
+      <button class="btn" id="startBtn">START THE GAME</button>
+      <button class="btn ghost" id="contBtn" hidden>CONTINUE</button>
+    </div>
+  <div class="sign"><b>DÉBUT COMMUNITY</b>English is a tool for discovering the world.</div>
+</section>
+
+<!-- GAME -->
+<main id="game" aria-label="Game">
+  <div id="stage"></div>
+  <div id="swipe">Swipe to look around</div>
+  <header id="hud-top">
+    <div class="mark">Left at Home<small>The Christmas House Escape</small></div>
+    <div id="mission" aria-live="polite">
+      <div class="stage-row"><span id="stageName">Stage 1 · Something Is Not Right</span><span class="pips" id="pips"></span></div>
+      <p id="mtext"></p>
+    </div>
+    <div class="tools">
+      <button class="tool" id="hintBtn" title="Get a hint" aria-label="Get a hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/></svg></button>
+      <button class="tool" id="soundBtn" aria-pressed="false" title="Sound on/off" aria-label="Sound on or off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="sndWave" d="M16 9l5 6M21 9l-5 6"/></svg></button>
+      <button class="tool" id="menuBtn" title="Restart" aria-label="Restart the game"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 108-8 8.5 8.5 0 00-6 2.5L4 8"/><path d="M4 3v5h5"/></svg></button>
+    </div>
+  </header>
+  <div id="timer" role="timer"><span>Headlights in the driveway</span><b id="tval">1:15</b></div>
+  <footer id="hud-bot">
+    <nav class="map" aria-label="House map">
+      <div class="roof"></div>
+      <div class="grid" id="map"></div>
+      <div class="lbl"><span>Upstairs / Ground / Below</span></div>
+    </nav>
+    <div class="bag"><div class="lbl">Your bag · tap an item to inspect it</div><div id="inv"></div></div>
+    <div class="side">
+      <div id="stars" title="Gold star ornaments found"></div>
+      <div class="foot"><b>DÉBUT COMMUNITY</b><span>English is a tool for discovering the world.</span></div>
+    </div>
+  </footer>
+</main>
+
+<div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><div class="card" id="card"></div></div>
+<div id="toast" role="status"></div>
+<div id="fade"></div>
+
+<!-- END -->
+<section id="end" aria-label="The end">
+  <div class="cam" id="endCam"></div>
+  <div class="shade"></div>
+  <div class="endbox">
+    <h2>You made it.</h2>
+    <p class="lead">The house is safe, the lights are on, and Christmas is still Christmas.</p>
+    <p class="note" id="endNote"></p>
+    <div class="score"><b id="scoreN">0</b><span id="rank"></span></div>
+    <div class="stats" id="stats"></div>
+    <div class="acts"><button class="btn" id="againBtn">PLAY AGAIN</button></div>
+  </div>
+  <div class="sign"><b>DÉBUT COMMUNITY</b>English is a tool for discovering the world.</div>
+</section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const rng=seed=>()=>(seed=(seed*16807)%2147483647)/2147483647;
+const hot=(id,label)=>`data-hot="${id}" class="hot" tabindex="0" role="button" aria-label="${label}"`;
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ================== ART ================== */
+function snowIn(x,y,w,h,n,id,seed){
+  const r=rng(seed);let s=`<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath><g clip-path="url(#${id})">`;
+  for(let i=0;i<n;i++)s+=`<circle class="flake" cx="${(x+r()*w).toFixed(0)}" cy="${(y-30+r()*h*.3).toFixed(0)}" r="${(1.2+r()*2.2).toFixed(1)}" fill="#fff" opacity="${(.5+r()*.5).toFixed(2)}" style="animation-duration:${(4+r()*5).toFixed(1)}s;animation-delay:-${(r()*8).toFixed(1)}s"/>`;
+  return s+'</g>';
+}
+function pine(x,y,w,h,c='#0f2a1c',snow=true){
+  let s='';const t=4;
+  for(let i=0;i<t;i++){const top=y+i*h*.2,bot=y+h*(.38+i*.2),hw=w*(.28+i*.19);
+    s+=`<path d="M${x} ${top}L${x+hw} ${bot}Q${x} ${bot+14} ${x-hw} ${bot}Z" fill="${c}"/>`;
+    if(snow)s+=`<path d="M${x-hw*.9} ${bot-4}Q${x-hw*.4} ${bot-14} ${x} ${bot-2}Q${x+hw*.4} ${bot-16} ${x+hw*.9} ${bot-4}" stroke="#dfe7f3" stroke-width="6" fill="none" stroke-linecap="round" opacity=".85"/>`}
+  return s+`<rect x="${x-8}" y="${y+h*.98}" width="16" height="${h*.08}" fill="#2a1a10"/>`;
+}
+function houseWin(x,y,w,h,inside=''){
+  return `<g><rect x="${x-14}" y="${y}" width="12" height="${h}" fill="#13301f"/><rect x="${x+w+2}" y="${y}" width="12" height="${h}" fill="#13301f"/>
+  <rect x="${x-3}" y="${y-3}" width="${w+6}" height="${h+6}" fill="#efe6d2"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#gWin)"/>${inside}
+  <path d="M${x+w/2} ${y}v${h}M${x} ${y+h/2}h${w}" stroke="#efe6d2" stroke-width="4"/><rect x="${x-6}" y="${y+h}" width="${w+12}" height="7" fill="#efe6d2"/><path d="M${x-6} ${y+h+1}h${w+12}" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>`;
+}
+function svgExt(end){
+  const r=rng(11);let stars='';
+  for(let i=0;i<150;i++)stars+=`<circle cx="${(r()*2200-300)|0}" cy="${(r()*620-260)|0}" r="${(r()*1.5+.4).toFixed(1)}" fill="#fff" opacity="${(r()*.6+.25).toFixed(2)}"${i%4?'':` class="tw" style="animation-delay:${(r()*3).toFixed(1)}s"`}/>`;
+  let far='';for(let i=0;i<36;i++){const x=i*66-330+r()*30,h=90+r()*130;far+=`<path d="M${x} 700L${x+28} ${700-h}L${x+56} 700Z" fill="#0a1820"/>`}
+  const lc=['#ff5a4e','#ffd36b','#6fd0ff','#9cff8a'];let lights='';
+  for(let i=0;i<=31;i++){lights+=`<circle cx="${490+i*20}" cy="${346+(i%2?5:0)}" r="5.5" fill="${lc[i%4]}" class="tw" style="animation-delay:${((i*.37)%2.6).toFixed(2)}s"/>`}
+  for(let i=0;i<=7;i++){const t=i/7;lights+=`<circle cx="${590-100*t}" cy="${205+135*t}" r="5" fill="${lc[(i+1)%4]}" class="tw" style="animation-delay:${i*.3}s"/><circle cx="${1010+100*t}" cy="${205+135*t}" r="5" fill="${lc[(i+2)%4]}" class="tw" style="animation-delay:${i*.35}s"/>`}
+  let bush='';[530,590,650,700,900,950,1010,1065].forEach((x,i)=>{bush+=`<ellipse cx="${x}" cy="700" rx="36" ry="24" fill="#10301e"/><path d="M${x-30} 690q30-18 60 0" stroke="#e5ecf5" stroke-width="5" fill="none" stroke-linecap="round"/>`;for(let k=0;k<3;k++)bush+=`<circle cx="${x-18+k*18}" cy="${700+(k%2)*6}" r="3.5" fill="${lc[(i+k)%4]}" class="tw" style="animation-delay:${(i+k)*.3}s"/>`});
+  const tree=`<path d="M598 628l-26 0 13-40z" fill="#1d5a32" opacity=".9"/><path d="M585 600l-14 30h28z" fill="#255f39"/>`;
+  const win=(x,y,w,h,extra='')=>houseWin(x,y,w,h,extra);
+  return `<svg viewBox="${end?'-60 -260 2100 1180':'-330 -340 2260 1270'}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A red brick house at night in the snow, with warm windows and Christmas lights">
+  <rect x="-500" y="-500" width="2600" height="1500" fill="url(#gSky)"/>${stars}
+  <circle cx="1330" cy="120" r="46" fill="#f4ecd4"/><circle cx="1350" cy="108" r="42" fill="#0b1430"/>
+  <ellipse cx="800" cy="560" rx="700" ry="240" fill="url(#gWarmSoft)" opacity="${end?1:.6}"/>
+  ${far}
+  <rect x="-500" y="690" width="2600" height="500" fill="url(#gSnow)"/>
+  <path d="M-400 700Q0 680 400 700T1200 700T2000 694V720H-400z" fill="#d5deeb"/>
+  <!-- house -->
+  <g>
+    <rect x="940" y="140" width="48" height="100" fill="url(#pBrick)"/><rect x="934" y="132" width="60" height="12" fill="#e9eef6"/>
+    <circle class="smoke" cx="964" cy="120" r="14" fill="#c9d2e2"/><circle class="smoke" cx="964" cy="120" r="12" fill="#c9d2e2" style="animation-delay:2s"/><circle class="smoke" cx="964" cy="120" r="16" fill="#c9d2e2" style="animation-delay:4s"/>
+    <rect x="520" y="330" width="560" height="372" fill="url(#pBrick)"/>
+    <rect x="520" y="330" width="560" height="372" fill="#2a0c08" opacity=".18"/>
+    <polygon points="486,346 1114,346 1012,203 588,203" fill="#1b202c"/>
+    <path d="M588 203H1012L1034 234Q800 254 566 234Z" fill="#e9eef6"/>
+    <path d="M486 346H1114l-6-10Q800 322 492 336Z" fill="#e3e9f3"/>
+    <rect x="520" y="346" width="560" height="10" fill="#efe6d2"/>
+    ${lights}
+    ${win(560,388,64,86)}${win(668,388,64,86)}${win(868,388,64,86)}${win(976,388,64,86)}
+    <circle cx="800" cy="420" r="26" fill="#efe6d2"/><circle cx="800" cy="420" r="21" fill="url(#gWin)"/>
+    ${win(556,522,72,112,tree)}${win(668,522,72,112)}${win(864,522,72,112)}${win(974,522,72,112)}
+    <rect x="720" y="500" width="160" height="10" fill="#efe6d2"/>
+    <polygon points="716,502 884,502 800,452" fill="#efe6d2"/><polygon points="736,496 864,496 800,462" fill="#d9cdb4"/>
+    <rect x="734" y="508" width="14" height="194" fill="#f3ecdc"/><rect x="852" y="508" width="14" height="194" fill="#f3ecdc"/>
+    <path d="M770 702V572a30 30 0 0160 0v130z" fill="#efe6d2"/>
+    <path d="M776 702V574a24 24 0 0148 0v128z" fill="#8a1622"/>
+    <path d="M778 570a22 22 0 0144 0z" fill="url(#gWin)"/>
+    <circle cx="800" cy="610" r="17" fill="none" stroke="#1c5a30" stroke-width="8"/><path d="M793 622l7-6 7 6" fill="#c0242c"/>
+    <circle cx="816" cy="648" r="3" fill="#e7c36a"/>
+    <rect x="752" y="700" width="96" height="10" fill="#cfd8e6"/><rect x="742" y="710" width="116" height="10" fill="#bcc7d8"/>
+    ${end?`<ellipse cx="800" cy="600" rx="120" ry="90" fill="url(#gWarm)"/>`:''}
+    ${bush}
+  </g>
+  <path d="M760 720h80l80 180H680z" fill="#c4cfe0"/>
+  <!-- lamp post -->
+  <rect x="316" y="520" width="10" height="190" fill="#1a1d24"/><rect x="304" y="496" width="34" height="34" fill="#1a1d24"/><rect x="309" y="501" width="24" height="24" fill="#ffd27d"/><circle cx="321" cy="512" r="120" fill="url(#gWarm)"/>
+  ${end?`<g><circle class="siren" cx="80" cy="690" r="180" fill="url(#gBlue)"/><circle class="siren b" cx="190" cy="690" r="170" fill="url(#gRed)"/>
+     <path d="M40 690h250l-20-40H80z" fill="#14161c"/><rect x="40" y="680" width="260" height="34" rx="6" fill="#1d2029"/><rect x="120" y="640" width="40" height="10" fill="#4f8bff" class="siren"/><rect x="160" y="640" width="40" height="10" fill="#ff3b3b" class="siren b"/><circle cx="90" cy="716" r="16" fill="#0b0c10"/><circle cx="250" cy="716" r="16" fill="#0b0c10"/></g>`
+  :`<g><path d="M60 712V650q0-18 18-22l40-6h110q24 0 34 24l10 24v42z" fill="#3a3f48"/><path d="M200 630h24q14 0 20 18h-44z" fill="#151a24"/><rect x="80" y="640" width="100" height="34" fill="#323740"/><path d="M60 690h212" stroke="#2a2e35" stroke-width="3"/><circle cx="100" cy="714" r="16" fill="#0c0d10"/><circle cx="236" cy="714" r="16" fill="#0c0d10"/><path d="M62 626q120-12 200 0" stroke="#e5ecf5" stroke-width="6" stroke-linecap="round" fill="none"/></g>`}
+  <g>${pine(150,380,300,360)}${pine(1440,330,330,400)}${pine(1580,470,220,260)}${pine(10,520,200,220)}${pine(-160,300,320,440)}${pine(1760,360,300,400)}</g>
+  <rect x="-260" y="-270" width="2120" height="1200" fill="url(#gVig)"/>
+  </svg>`;
+}
+
+function svgLiving(){
+  const r=rng(5);let tl='';const cols=['#ffd36b','#ff6b5a','#8fd8ff','#b8ff9a'];
+  for(let i=0;i<46;i++){const y=170+r()*440,hw=(y-140)*.42;const x=540+(r()*2-1)*hw*.85;tl+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(3+r()*2.5).toFixed(1)}" fill="${cols[i%4]}" class="tw" style="animation-delay:${(r()*2.6).toFixed(2)}s" filter="url(#fNeon)"/>`}
+  let orn='';for(let i=0;i<14;i++){const y=210+r()*380,hw=(y-140)*.38;const x=540+(r()*2-1)*hw*.8;orn+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(8+r()*5).toFixed(0)}" fill="${i%3?'#b3202a':'#d2ab55'}"/><circle cx="${(x-3).toFixed(0)}" cy="${(y-3).toFixed(0)}" r="3" fill="#fff" opacity=".5"/>`}
+  const tiers=[[140,300,92],[215,410,132],[295,520,166],[385,620,198]].map(([t,b,w])=>`<path d="M540 ${t}L${540+w} ${b}Q540 ${b+28} ${540-w} ${b}Z" fill="url(#gTree)"/>`).join('');
+  const stk=(x,c,cuff)=>`<path d="M${x-22} 318h44v70l22 26q8 18-10 24l-44 2q-16-2-14-18l2-34z" fill="${c}"/><rect x="${x-26}" y="314" width="52" height="20" rx="3" fill="${cuff}"/>`;
+  let gar='';for(let i=0;i<24;i++){const x=780+i*19;gar+=`<circle cx="${x}" cy="${300+Math.sin(i*.8)*5}" r="10" fill="${i%2?'#1c4a2b':'#163d24'}"/>`;if(i%2)gar+=`<circle cx="${x}" cy="${300+Math.sin(i*.8)*5}" r="3" fill="${cols[i%4]}" class="tw" style="animation-delay:${i*.2}s"/>`}
+  const starPos=[[470,450],[612,350],[500,560],[590,250]];
+  const gs=['living','kitchen','basement','bedroom'].map((k,i)=>`<use href="#i-star" x="${starPos[i][0]-14}" y="${starPos[i][1]-14}" width="28" height="28" fill="#ffd761" filter="url(#fNeon)" data-show="star-${k}" opacity="0"/>`).join('');
+  return `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-label="Living room">
+  <g class="px1">
+  <rect width="1600" height="660" fill="url(#pWall)"/>
+  <rect width="1600" height="34" fill="#2a0a10"/><rect y="34" width="1600" height="10" fill="#c9a861" opacity=".55"/>
+  <rect y="560" width="1600" height="100" fill="#16301f"/>${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${20+i*200}" y="576" width="170" height="66" fill="none" stroke="#24492f" stroke-width="3"/>`).join('')}
+  <rect y="552" width="1600" height="12" fill="#0d2216"/>
+  <!-- window -->
+  <g ${hot('window','Frosty window')}>
+    <rect x="114" y="124" width="236" height="356" fill="#efe6d2"/><rect x="126" y="136" width="212" height="332" fill="url(#gNight)"/>
+    ${snowIn(126,136,212,332,26,'cw1',3)}
+    <path d="M126 440q60-20 110-4t102-6v38H126z" fill="#dfe7f3"/>
+    <path d="M232 136v332M126 300h212" stroke="#efe6d2" stroke-width="8"/>
+    <g opacity=".55" fill="#e8f0ff"><ellipse cx="282" cy="372" rx="20" ry="24"/><rect x="264" y="324" width="8" height="34" rx="4"/><rect x="275" y="318" width="8" height="38" rx="4"/><rect x="286" y="320" width="8" height="36" rx="4"/><rect x="297" y="330" width="7" height="30" rx="3.5"/><rect x="255" y="360" width="16" height="8" rx="4" transform="rotate(30 262 364)"/></g>
+    <rect x="100" y="476" width="264" height="14" fill="#efe6d2"/>
+  </g>
+  <path d="M70 100h90q-20 200 10 420H70z" fill="#6e1424"/><path d="M394 100h-90q20 200-10 420h100z" fill="#6e1424"/><path d="M84 100q8 210-4 420M380 100q-8 210 4 420" stroke="#4a0c17" stroke-width="10" fill="none"/>
+  <rect x="60" y="92" width="344" height="14" fill="#c9a861"/>
+  <!-- wreath -->
+  <circle cx="1000" cy="160" r="58" fill="none" stroke="#1d4a2b" stroke-width="26"/><circle cx="1000" cy="160" r="58" fill="none" stroke="#2c6a3d" stroke-width="10" stroke-dasharray="6 10"/>
+  ${[0,1,2,3,4,5,6,7].map(i=>`<circle cx="${1000+58*Math.cos(i*.785)}" cy="${160+58*Math.sin(i*.785)}" r="6" fill="#c0242c"/>`).join('')}
+  <path d="M985 212l15-12 15 12-6 34-9-18-9 18z" fill="#b3202a"/>
+  <!-- fireplace -->
+  <rect x="790" y="300" width="420" height="360" fill="#d9ccb0"/><rect x="790" y="300" width="420" height="360" fill="url(#pTile)" opacity=".25"/>
+  <path d="M880 660V450q0-30 30-30h180q30 0 30 30v210z" fill="#14100e"/>
+  <path d="M900 660V462q0-22 22-22h156q22 0 22 22v198z" fill="#090706"/>
+  <ellipse cx="1000" cy="640" rx="140" ry="60" fill="url(#gWarm)"/>
+  <g ${hot('fire','Fireplace')}>
+    <path d="M930 645h140l-10 12H940z" fill="#3b2114"/><rect x="935" y="628" width="130" height="18" rx="9" fill="#5a3320" transform="rotate(-4 1000 637)"/><rect x="940" y="632" width="120" height="16" rx="8" fill="#4a2a1a" transform="rotate(5 1000 640)"/>
+    <path class="flame" d="M1000 640c-40 0-52-30-34-62 6 20 18 22 16 4-2-30 20-48 30-70 4 30 34 46 30 84-2 22-14 44-42 44z" fill="#ff7a1a"/>
+    <path class="flame b" d="M1000 640c-26 0-34-22-22-42 4 12 12 12 12 0 0-18 12-30 18-44 4 20 22 32 18 56-2 16-10 30-26 30z" fill="#ffb02e"/>
+    <path class="flame c" d="M1000 640c-14 0-18-12-12-24 3 6 7 6 7 0 0-10 6-16 10-24 3 12 12 18 10 32-1 10-6 16-15 16z" fill="#fff0a8"/>
+  </g>
+  <rect x="770" y="284" width="460" height="22" fill="#3b2114"/><rect x="770" y="304" width="460" height="6" fill="#24140b"/>
+  ${gar}
+  ${stk(880,'#b3202a','#f3e7cf')}${stk(1000,'#1d4a2b','#f3e7cf')}${stk(1120,'#f3e7cf','#b3202a')}
+  <g ${hot('photo','Family photo')}>
+    <rect x="818" y="198" width="88" height="88" fill="#c9a24a"/><rect x="826" y="206" width="72" height="72" fill="#3a4a5e"/>
+    <circle cx="842" cy="244" r="8" fill="#e8c39e"/><circle cx="862" cy="240" r="9" fill="#e8c39e"/><circle cx="882" cy="246" r="7" fill="#e8c39e"/>
+    <path d="M832 278q10-26 22-26t20 26zM852 278q10-30 22-28t16 28z" fill="#8c1a24"/><path d="M866 278q8-22 18-22t14 22z" fill="#1d4a2b"/>
+  </g>
+  <rect x="1130" y="226" width="62" height="60" fill="#c9a24a"/><rect x="1136" y="232" width="50" height="48" fill="#5a6b4a"/><circle cx="1161" cy="252" r="10" fill="#e8c39e"/>
+  <rect x="1062" y="236" width="10" height="50" fill="#efe6d2"/><path d="M1067 236c-6-10 0-20 0-24 4 6 8 14 0 24z" fill="#ffd27d"/><circle cx="1067" cy="222" r="26" fill="url(#gWarmSoft)"/>
+  <rect x="930" y="236" width="10" height="50" fill="#efe6d2"/><path d="M935 236c-6-10 0-20 0-24 4 6 8 14 0 24z" fill="#ffd27d"/><circle cx="935" cy="222" r="26" fill="url(#gWarmSoft)"/>
+  <g ${hot('note','Envelope on the mantel')} data-hide="tookNote">
+    <path d="M958 284l8-48h70l-2 48z" fill="#f6ecd6" stroke="#c9b48b" stroke-width="2"/><path d="M966 236l36 26 34-26" stroke="#c9b48b" stroke-width="2" fill="none"/><circle cx="1001" cy="262" r="8" fill="#a3161f"/>
+  </g>
+  </g>
+  <g class="px2">
+  <rect y="660" width="1600" height="240" fill="url(#pFloor)"/>
+  <rect y="652" width="1600" height="12" fill="#2a170d"/>
+  <ellipse cx="880" cy="805" rx="470" ry="80" fill="#5a1220"/><ellipse cx="880" cy="805" rx="450" ry="70" fill="url(#pRug)"/><ellipse cx="880" cy="805" rx="410" ry="56" fill="none" stroke="#c9a24a" stroke-width="3" opacity=".6"/>
+  <!-- tree -->
+  <g ${hot('tree','Christmas tree')}>
+    <ellipse cx="540" cy="660" rx="200" ry="20" fill="#000" opacity=".35"/>
+    <rect x="525" y="608" width="30" height="40" fill="#3b2114"/><path d="M490 640h100l-10 30h-80z" fill="#8a1622"/>
+    ${tiers}${orn}
+    <path d="M400 380q140 40 280-20M370 500q170 50 340-20M430 260q100 30 210-10" stroke="#d2ab55" stroke-width="3" fill="none" opacity=".7"/>
+    ${tl}
+    <use href="#i-star" x="512" y="98" width="56" height="56" fill="#ffd761" filter="url(#fNeon)"/>
+    <g data-hide="tookBells"><path d="M430 420q20 22 50 18" stroke="#b3202a" stroke-width="4" fill="none"/><use href="#i-bell" x="428" y="420" width="22" height="22" fill="#e2b14c"/><use href="#i-bell" x="446" y="430" width="22" height="22" fill="#d39b36"/><use href="#i-bell" x="466" y="428" width="22" height="22" fill="#e2b14c"/></g>
+    ${gs}
+  </g>
+  <rect x="400" y="596" width="74" height="62" fill="#1d4a2b"/><rect x="430" y="596" width="12" height="62" fill="#b3202a"/><rect x="400" y="620" width="74" height="10" fill="#b3202a"/>
+  <rect x="680" y="616" width="70" height="44" fill="#efe6d2"/><rect x="708" y="616" width="12" height="44" fill="#1d4a2b"/>
+  <g ${hot('present','Red present with a tag')}>
+    <g data-hide="presentOpen"><rect x="560" y="582" width="110" height="80" fill="#b3202a"/><rect x="606" y="582" width="16" height="80" fill="#d2ab55"/><rect x="560" y="610" width="110" height="14" fill="#d2ab55"/>
+    <path d="M614 582c-14-26-40-26-36-10s36 10 36 10zm0 0c14-26 40-26 36-10s-36 10-36 10z" fill="#e7c36a"/></g>
+    <g data-show="presentOpen" opacity="0"><rect x="560" y="600" width="110" height="62" fill="#8a1622"/><rect x="606" y="600" width="16" height="62" fill="#d2ab55"/><rect x="540" y="560" width="120" height="22" fill="#b3202a" transform="rotate(-22 600 571)"/><path d="M572 600h86" stroke="#f3e7cf" stroke-width="6"/></g>
+    <path d="M670 610l26 18-10 14-22-12z" fill="#f3e7cf"/><circle cx="676" cy="618" r="3" fill="#8a1622"/>
+  </g>
+  <!-- sofa -->
+  <ellipse cx="1390" cy="790" rx="230" ry="22" fill="#000" opacity=".4"/>
+  <path d="M1200 520q0-40 40-40h300q40 0 40 40v120h-380z" fill="#1f4a33"/>
+  <path d="M1200 520q0-40 40-40h300q40 0 40 40" fill="none" stroke="#2b6045" stroke-width="6"/>
+  <rect x="1170" y="600" width="66" height="170" rx="30" fill="#24553a"/><rect x="1544" y="600" width="66" height="170" rx="30" fill="#24553a"/>
+  <rect x="1226" y="640" width="330" height="110" fill="#1b4230"/>
+  <g ${hot('cushion','Sofa cushion')}>
+    <rect x="1228" y="616" width="162" height="50" rx="14" fill="#2c6047"/>
+    <g data-hide="star-living"><use href="#i-star" x="1388" y="604" width="26" height="26" fill="#ffd761" filter="url(#fNeon)" class="tw"/></g>
+    <rect x="1392" y="616" width="162" height="50" rx="14" fill="#2c6047" transform="rotate(-5 1470 640)"/>
+  </g>
+  <rect x="1250" y="540" width="80" height="70" rx="14" fill="url(#pPlaid)" transform="rotate(-8 1290 575)"/><rect x="1460" y="540" width="80" height="70" rx="14" fill="url(#pPlaid)" transform="rotate(8 1500 575)"/>
+  <rect x="1230" y="770" width="12" height="20" fill="#2a170d"/><rect x="1540" y="770" width="12" height="20" fill="#2a170d"/>
+  </g>
+  <rect width="1600" height="900" fill="url(#gWarm)" opacity=".25" style="mix-blend-mode:screen"/>
+  <rect width="1600" height="900" fill="url(#gVig)"/>
+  </svg>`;
+}
+
+function svgKitchen(){
+  return `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-label="Kitchen">
+  <g class="px1">
+  <rect width="1600" height="700" fill="url(#pKitchen)"/>
+  <rect width="1600" height="26" fill="#3b2a1a"/>
+  <rect x="440" y="300" width="820" height="170" fill="url(#pTile)"/>
+  <!-- upper cabinets -->
+  ${[[470,110,270],[1000,110,250]].map(([x,y,w])=>`<rect x="${x}" y="${y}" width="${w}" height="190" fill="#1f4030"/><rect x="${x+12}" y="${y+14}" width="${w/2-18}" height="160" fill="none" stroke="#2f5a43" stroke-width="4"/><rect x="${x+w/2+6}" y="${y+14}" width="${w/2-18}" height="160" fill="none" stroke="#2f5a43" stroke-width="4"/><circle cx="${x+w/2-14}" cy="${y+150}" r="5" fill="#d2ab55"/><circle cx="${x+w/2+14}" cy="${y+150}" r="5" fill="#d2ab55"/>`).join('')}
+  <!-- window -->
+  <rect x="770" y="122" width="214" height="214" fill="#efe6d2"/><rect x="782" y="134" width="190" height="190" fill="url(#gNight)"/>${snowIn(782,134,190,190,18,'cw2',9)}
+  <path d="M877 134v190M782 229h190" stroke="#efe6d2" stroke-width="7"/>
+  <path d="M770 236h214v70q-30 18-54 0-26 18-53 0-27 18-54 0-26 18-53 0z" fill="#b3202a"/><path d="M770 236h214v70q-30 18-54 0-26 18-53 0-27 18-54 0-26 18-53 0z" fill="url(#pCheck)" opacity=".22"/>
+  <rect x="760" y="114" width="234" height="12" fill="#b3202a"/>
+  <!-- clock -->
+  <g ${hot('clock','Kitchen wall clock')}>
+    <path d="M1330 205v40" stroke="#6b5a3d" stroke-width="2" data-hide="tookBkey"/><path d="M1324 245h12l-2 16h-8z" fill="#3a3a3e" data-hide="tookBkey"/>
+    <circle cx="1330" cy="150" r="60" fill="#3b2114"/><circle cx="1330" cy="150" r="50" fill="#f6ecd6"/>
+    ${Array.from({length:12},(_,i)=>`<rect x="1328" y="104" width="4" height="${i%3?6:11}" fill="#3b2114" transform="rotate(${i*30} 1330 150)"/>`).join('')}
+    <rect x="1327" y="118" width="6" height="34" rx="3" fill="#22140f" transform="rotate(247 1330 150)"/>
+    <rect x="1328" y="106" width="4" height="46" rx="2" fill="#22140f" transform="rotate(84 1330 150)"/>
+    <rect class="sec" x="1329" y="104" width="2" height="50" fill="#b3202a"/><circle cx="1330" cy="150" r="5" fill="#b3202a"/>
+  </g>
+  <!-- phone -->
+  <g ${hot('phone','Cordless telephone')}>
+    <rect x="1298" y="300" width="70" height="110" rx="8" fill="#e8dcc0"/><rect x="1310" y="290" width="46" height="96" rx="14" fill="#f3ead6" stroke="#c9b993" stroke-width="3"/>
+    ${Array.from({length:9},(_,i)=>`<rect x="${1318+(i%3)*12}" y="${318+Math.floor(i/3)*14}" width="8" height="8" rx="2" fill="#bfae86"/>`).join('')}
+    <circle cx="1350" cy="400" r="5" fill="#5a1220" data-hide="power"/><circle cx="1350" cy="400" r="5" fill="#6dff8e" filter="url(#fNeon)" data-show="power" opacity="0"/>
+    <path d="M1368 380q30 40 0 90" stroke="#c9b993" stroke-width="3" fill="none"/>
+  </g>
+  <!-- basement door -->
+  <rect x="1396" y="160" width="190" height="550" fill="#efe6d2"/>
+  <g ${hot('bdoor','Basement door')}>
+    <rect x="1410" y="172" width="162" height="538" fill="#4a2c19"/>
+    <g data-show="bopen" opacity="0"><rect x="1410" y="172" width="162" height="538" fill="#050506"/><path d="M1410 172l-40 20v538l40-20z" fill="#5a3520"/></g>
+    <g data-hide="bopen"><rect x="1428" y="196" width="126" height="200" fill="none" stroke="#5e3a22" stroke-width="6"/><rect x="1428" y="420" width="126" height="260" fill="none" stroke="#5e3a22" stroke-width="6"/>
+    <circle cx="1556" cy="440" r="9" fill="#d2ab55"/>
+    <rect x="1520" y="458" width="40" height="10" fill="#777"/><path d="M1528 470v-12a12 12 0 0124 0v12" stroke="#888" stroke-width="5" fill="none"/><rect x="1522" y="470" width="36" height="30" rx="4" fill="#6b6f76"/><circle cx="1540" cy="484" r="4" fill="#222"/>
+    <rect x="1446" y="226" width="90" height="34" fill="#efe6d2"/><text x="1491" y="249" text-anchor="middle" font-family="DM Sans" font-weight="700" font-size="15" fill="#5a1220">BASEMENT</text></g>
+  </g>
+  </g>
+  <g class="px2">
+  <rect y="700" width="1600" height="200" fill="url(#pCheck)"/><rect y="700" width="1600" height="200" fill="#000" opacity=".25"/>
+  <rect y="690" width="1600" height="12" fill="#2a1d12"/>
+  <!-- fridge -->
+  <g ${hot('fridge','Refrigerator')}>
+    <rect x="166" y="150" width="248" height="556" rx="30" fill="url(#gFridge)"/>
+    <path d="M168 330h244" stroke="#b9a987" stroke-width="4"/>
+    <rect x="384" y="190" width="10" height="110" rx="5" fill="#c0c4ca"/><rect x="384" y="360" width="10" height="170" rx="5" fill="#c0c4ca"/>
+    <g data-show="fridgeOpen" opacity="0"><rect x="172" y="336" width="236" height="364" rx="10" fill="#f8f4e6"/><rect x="172" y="336" width="236" height="364" fill="#cfe6ff" opacity=".25"/>
+      <path d="M180 450h220M180 560h220" stroke="#d8d2c0" stroke-width="5"/><rect x="200" y="380" width="44" height="66" fill="#fff" stroke="#c9c2b0" stroke-width="2"/><path d="M200 380l22-18 22 18" fill="#e9f0ff"/><text x="222" y="420" text-anchor="middle" font-size="12" font-weight="700" fill="#2a4a8a" font-family="DM Sans">MILK</text>
+      <rect x="270" y="396" width="60" height="50" rx="8" fill="#e8c39e"/><circle cx="350" cy="526" r="24" fill="#b3202a"/><rect x="200" y="500" width="70" height="56" fill="#f2d46b" data-hide="tookDad"/>
+      <path d="M150 336l22 0 0 364-22 12z" fill="#e2d4b2"/></g>
+  </g>
+  <g ${hot('magnet','Fridge magnets')}>
+    <rect x="200" y="390" width="96" height="70" fill="#fffaf0" transform="rotate(-4 248 425)"/>
+    <text x="248" y="414" text-anchor="middle" font-family="DM Sans" font-weight="700" font-size="11" fill="#5a1220" transform="rotate(-4 248 425)">EMERGENCY</text>
+    <text x="248" y="446" text-anchor="middle" font-family="Alfa Slab One, serif" font-size="26" fill="#b3202a" transform="rotate(-4 248 425)">911</text>
+    <circle cx="248" cy="392" r="8" fill="#1d4a2b"/>
+    <rect x="300" y="480" width="72" height="86" fill="#fff" transform="rotate(5 336 523)"/><path d="M312 540l20-22 22 22v20h-42z" fill="#b3202a" transform="rotate(5 336 523)"/><circle cx="336" cy="482" r="7" fill="#d2ab55"/>
+  </g>
+  <!-- counter & lower cabinets -->
+  <rect x="440" y="470" width="820" height="26" fill="#8a5a33"/><rect x="440" y="494" width="820" height="6" fill="#5e3a22"/>
+  <rect x="450" y="500" width="800" height="196" fill="#1f4030"/>
+  <g ${hot('drawer','Kitchen drawer')}>
+    <g data-hide="drawerOpen"><rect x="462" y="510" width="150" height="54" fill="#28503c"/><rect x="516" y="532" width="42" height="8" rx="4" fill="#d2ab55"/></g>
+    <g data-show="drawerOpen" opacity="0"><rect x="452" y="510" width="170" height="70" fill="#3a2a1a"/><rect x="452" y="560" width="170" height="40" fill="#28503c"/><rect x="516" y="580" width="42" height="8" rx="4" fill="#d2ab55"/></g>
+  </g>
+  <rect x="624" y="510" width="150" height="54" fill="#28503c"/><rect x="678" y="532" width="42" height="8" rx="4" fill="#d2ab55"/>
+  <rect x="462" y="576" width="312" height="110" fill="none" stroke="#2f5a43" stroke-width="5"/>
+  <path d="M800 478h150" stroke="#9aa0a8" stroke-width="10" stroke-linecap="round"/><path d="M874 470v-40q0-14 14-14h14" stroke="#b6bcc4" stroke-width="7" fill="none"/>
+  <rect x="790" y="510" width="200" height="176" fill="none" stroke="#2f5a43" stroke-width="5"/>
+  <!-- stove -->
+  <g ${hot('stove','Stove')}>
+    <rect x="1010" y="452" width="240" height="244" fill="#2a2a2e"/><rect x="1010" y="452" width="240" height="22" fill="#3a3a40"/>
+    <rect x="1030" y="510" width="200" height="160" rx="6" fill="#141416"/><rect x="1046" y="526" width="168" height="80" rx="4" fill="#2a1a10" opacity=".7"/>
+    <rect x="1060" y="490" width="140" height="8" rx="4" fill="#9aa0a8"/>
+    <path d="M1040 452v-30h90v30" fill="#6b6f76"/><rect x="1028" y="412" width="114" height="14" rx="4" fill="#7c8188"/>
+  </g>
+  <g ${hot('jar','Cookie jar')}>
+    <rect x="640" y="392" width="82" height="80" rx="16" fill="#cfe2ea" opacity=".55" stroke="#e8f2f6" stroke-width="3"/>
+    <circle cx="664" cy="446" r="13" fill="#b9874e"/><circle cx="694" cy="452" r="13" fill="#a8763f"/><circle cx="680" cy="424" r="12" fill="#c49358"/>
+    <rect x="636" y="380" width="90" height="14" rx="6" fill="#b3202a"/><circle cx="681" cy="376" r="8" fill="#b3202a"/>
+    <use href="#i-star" x="686" y="430" width="22" height="22" fill="#ffd761" data-hide="star-kitchen"/>
+  </g>
+  <rect x="1150" y="420" width="70" height="52" rx="10" fill="#b3202a"/><rect x="1160" y="412" width="22" height="8" fill="#222"/><rect x="1188" y="412" width="22" height="8" fill="#222"/>
+  <!-- pendant -->
+  <path d="M780 0v70" stroke="#222" stroke-width="3"/><path d="M740 110l20-40h40l20 40z" fill="#1f4030"/><path d="M740 110h80" stroke="#d2ab55" stroke-width="3"/>
+  <path d="M740 110L620 760h320L820 110z" fill="#ffd27d" opacity=".08"/>
+  <!-- table -->
+  <g ${hot('table','Kitchen table')}>
+    <ellipse cx="780" cy="790" rx="250" ry="58" fill="#6b4127"/><ellipse cx="780" cy="780" rx="250" ry="52" fill="#8a5a33"/>
+    <ellipse cx="740" cy="772" rx="54" ry="14" fill="#f6ecd6"/>${[0,1,2,3].map(i=>`<ellipse cx="${716+i*16}" cy="${766+(i%2)*4}" rx="11" ry="5" fill="#b9874e"/>`).join('')}
+    <rect x="840" y="730" width="28" height="46" rx="4" fill="#fff" opacity=".85"/><path d="M800 790l60 6-40 10z" fill="#fffaf0"/>
+  </g>
+  </g>
+  <rect width="1600" height="900" fill="url(#gVig)"/>
+  </svg>`;
+}
+
+function svgBasement(){
+  let steps='';for(let i=0;i<10;i++){const x=60+i*38,y=110+i*58;steps+=`<rect x="${x}" y="${y}" width="120" height="16" fill="#4a3324"/><rect x="${x}" y="${y+16}" width="120" height="42" fill="#2a1d14"/>`}
+  return `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-label="Basement">
+  <g class="px1">
+  <rect width="1600" height="720" fill="url(#pStone)"/>
+  <rect width="1600" height="60" fill="#14110f"/>${[0,1,2,3,4,5,6,7,8].map(i=>`<rect x="${i*200}" y="0" width="40" height="80" fill="#241a12"/>`).join('')}
+  <path d="M0 96h1600" stroke="#5a5e66" stroke-width="12"/><path d="M0 120h1600" stroke="#7a4a2a" stroke-width="7"/>
+  <!-- high window -->
+  <rect x="850" y="86" width="170" height="80" fill="#0c1428"/><rect x="858" y="94" width="154" height="64" fill="url(#gNight)"/>${snowIn(858,94,154,64,8,'cw3',4)}<path d="M935 94v64" stroke="#444" stroke-width="5"/>
+  <path d="M858 160h154l140 560H720z" fill="url(#gBeam)"/>
+  <!-- stairs -->
+  ${steps}<path d="M70 80L460 700" stroke="#5e4330" stroke-width="10"/>
+  <!-- fuse box -->
+  <g ${hot('fuse','Fuse box')}>
+    <rect x="470" y="250" width="120" height="160" rx="4" fill="url(#gMetal)"/><rect x="480" y="260" width="100" height="140" rx="3" fill="none" stroke="#7a8088" stroke-width="2"/>
+    <path d="M488 272h84M488 286h84M488 300h84" stroke="#2a2d32" stroke-width="5"/>
+    <rect x="520" y="320" width="20" height="60" rx="3" fill="#1a1c20"/>
+    <g data-hide="power"><rect x="516" y="350" width="28" height="22" rx="3" fill="#b3202a"/></g>
+    <g data-show="power" opacity="0"><rect x="516" y="328" width="28" height="22" rx="3" fill="#2fa84f"/><circle cx="572" cy="272" r="5" fill="#6dff8e" filter="url(#fNeon)"/></g>
+    <path d="M530 250V140" stroke="#3a3e44" stroke-width="10"/>
+  </g>
+  <!-- bulb -->
+  <path d="M760 0v130" stroke="#333" stroke-width="3"/><path d="M748 128h24v18h-24z" fill="#555"/><path d="M760 146q-22 6-18 30 6 16 18 18 12-2 18-18 4-24-18-30z" fill="#c9c9c0" opacity=".5"/><path d="M752 160l8 8 6-12" stroke="#222" stroke-width="2" fill="none"/>
+  <!-- shelves -->
+  <rect x="1030" y="150" width="14" height="560" fill="#4a3324"/><rect x="1376" y="150" width="14" height="560" fill="#4a3324"/>
+  ${[210,340,470,600].map(y=>`<rect x="1030" y="${y}" width="360" height="14" fill="#5e4330"/>`).join('')}
+  <rect x="1060" y="160" width="60" height="50" fill="#6b5a3d"/><rect x="1130" y="176" width="40" height="34" fill="#8a7550"/><rect x="1240" y="150" width="50" height="60" rx="8" fill="#3c4a3c" opacity=".8"/>
+  <g ${hot('shelfstar','Top shelf')}><rect x="1296" y="150" width="70" height="60" fill="#2a2420" opacity=".01"/><use href="#i-star" x="1318" y="176" width="32" height="32" fill="#ffd761" data-hide="star-basement"/><rect x="1300" y="168" width="36" height="42" rx="6" fill="#4b5a6a" opacity=".85"/></g>
+  <rect x="1060" y="290" width="90" height="50" fill="#7a6a4a"/><rect x="1170" y="300" width="70" height="40" fill="#5a4a32"/><rect x="1260" y="270" width="100" height="70" fill="#6b5a3d"/>
+  <g ${hot('can','Paint cans on the shelf')}>
+    <rect x="1070" y="410" width="66" height="60" rx="4" fill="#8f949c"/><rect x="1066" y="406" width="74" height="10" rx="3" fill="#a9aeb6"/>
+    <rect x="1150" y="420" width="56" height="50" rx="4" fill="#7a8088"/><rect x="1146" y="416" width="64" height="9" rx="3" fill="#9aa0a8"/>
+    <g fill="#b8ffe0" filter="url(#fNeon)" opacity=".95"><use href="#i-gift" x="1080" y="424" width="28" height="28"/><text x="1124" y="451" font-family="Alfa Slab One, serif" font-size="20">1</text></g>
+  </g>
+  <rect x="1230" y="400" width="130" height="70" fill="#4a3c28"/><rect x="1080" y="540" width="120" height="60" fill="#5a4a32"/><rect x="1240" y="520" width="110" height="80" fill="#3c4a3c"/>
+  <!-- furnace -->
+  <g ${hot('furnace','Furnace')}>
+    <rect x="1420" y="250" width="170" height="470" rx="10" fill="#2f3237"/><rect x="1420" y="250" width="170" height="470" rx="10" fill="url(#gMetal)" opacity=".6"/>
+    <path d="M1505 250V60" stroke="#4a4e55" stroke-width="40"/>
+    <rect x="1450" y="520" width="110" height="90" rx="6" fill="#141416"/>
+    ${[0,1,2,3,4].map(i=>`<rect x="1462" y="${532+i*15}" width="86" height="6" rx="3" fill="#ff7a1a" class="glow" style="animation-delay:${i*.15}s"/>`).join('')}
+    <ellipse cx="1505" cy="640" rx="160" ry="70" fill="url(#gWarm)" opacity=".6" class="glow"/>
+    <g fill="#b8ffe0" filter="url(#fNeon)" opacity=".95"><use href="#i-tree" x="1446" y="330" width="40" height="40"/><text x="1494" y="364" font-family="Alfa Slab One, serif" font-size="28">9</text></g>
+  </g>
+  </g>
+  <g class="px2">
+  <rect y="710" width="1600" height="190" fill="#1d2024"/><path d="M0 712h1600" stroke="#2d3138" stroke-width="5"/>
+  <!-- washer -->
+  <g ${hot('washer','Washing machine')}>
+    <rect x="620" y="420" width="230" height="290" rx="10" fill="#cfcac0"/><rect x="620" y="420" width="230" height="56" rx="10" fill="#bdb7ab"/>
+    <circle cx="660" cy="448" r="12" fill="#888"/><rect x="700" y="438" width="60" height="18" rx="3" fill="#2a2d32"/>
+    <circle cx="735" cy="590" r="80" fill="#9a958b"/><circle cx="735" cy="590" r="62" fill="#2a3440"/><path d="M700 560q30-20 60 10" stroke="#fff" stroke-width="5" opacity=".25" fill="none"/>
+    <g fill="#b8ffe0" filter="url(#fNeon)" opacity=".95"><use href="#i-bell" x="784" y="470" width="30" height="30"/><text x="818" y="498" font-family="Alfa Slab One, serif" font-size="22">7</text></g>
+  </g>
+  <path d="M880 700l20-90h120l20 90z" fill="#6b5232"/><path d="M890 640h140" stroke="#4a3824" stroke-width="5"/><path d="M906 612q30-30 40 0q20-30 50 0" fill="#d3cbe0"/>
+  <!-- boxes -->
+  <g ${hot('box','Christmas boxes')}>
+    <rect x="1070" y="610" width="200" height="120" fill="#8a6b42"/><path d="M1070 610h200l-16-30h-168z" fill="#a58252"/><path d="M1170 580v150" stroke="#6b5232" stroke-width="5"/>
+    <text x="1120" y="680" text-anchor="middle" font-family="Alfa Slab One, serif" font-size="24" fill="#5a1220" opacity=".7">XMAS</text>
+    <g fill="#b8ffe0" filter="url(#fNeon)" opacity=".95"><use href="#i-star" x="1196" y="640" width="30" height="30"/><text x="1232" y="667" font-family="Alfa Slab One, serif" font-size="22">3</text></g>
+    <rect x="1280" y="650" width="120" height="80" fill="#7a5c38"/>
+  </g>
+  </g>
+  <!-- darkness -->
+  <mask id="mDark"><rect width="1600" height="900" fill="#fff"/><circle cx="935" cy="470" r="230" fill="url(#gMoon)" opacity=".55"/><circle id="lightC" cx="800" cy="450" r="0" fill="url(#gHole)"/></mask>
+  <rect id="dark" width="1600" height="900" fill="#020305" opacity=".985" mask="url(#mDark)" pointer-events="none"/>
+  <circle id="beamGlow" cx="800" cy="450" r="0" fill="#fff3c8" opacity=".07" pointer-events="none"/>
+  <rect id="darkCatch" width="1600" height="900" fill="transparent"/>
+  <rect width="1600" height="900" fill="url(#gVig)" pointer-events="none"/>
+  </svg>`;
+}
+
+function svgBedroom(){
+  let sl='';const lc=['#ff5a4e','#ffd36b','#6fd0ff','#9cff8a'];
+  for(let i=0;i<40;i++){const x=i*41;sl+=`<circle cx="${x}" cy="${70+Math.sin(i*.9)*10+ (i%5)*0}" r="5" fill="${lc[i%4]}" class="tw" style="animation-delay:${(i*.29)%2.5}s" filter="url(#fNeon)"/>`}
+  return `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-label="Lily's bedroom">
+  <g class="px1">
+  <rect width="1600" height="680" fill="url(#pWall2)"/>
+  <rect width="1600" height="30" fill="#0d2216"/><path d="M0 62q40 22 80 8t80 8 80-8 80 8 80-8 80 8 80-8 80 8 80-8 80 8 80-8 80 8 80-8 80 8 80-8 80 8 80-8 80 8 80-8 80 8" stroke="#222" stroke-width="2" fill="none"/>${sl}
+  <!-- window -->
+  <g ${hot('bwin','Bedroom window')}>
+    <rect x="540" y="150" width="240" height="300" fill="#efe6d2"/><rect x="554" y="164" width="212" height="272" fill="url(#gNight)"/>
+    <g clip-path="url(#cw4)"><path d="M554 360h212v76H554z" fill="#cdd7e6"/><rect x="570" y="320" width="60" height="44" fill="#1a1f2c"/><polygon points="566,322 634,322 600,298" fill="#141824"/><rect x="584" y="334" width="14" height="14" fill="#ffcf73"/><rect x="680" y="312" width="70" height="52" fill="#1a1f2c"/><rect x="694" y="326" width="14" height="14" fill="#ffcf73"/><rect x="722" y="326" width="14" height="14" fill="#3a2f22"/>
+      <path d="M620 400v-18q0-8 8-10l14-2h40q8 0 12 8l4 10v12z" fill="#3a3f48"/><circle cx="634" cy="402" r="6" fill="#0c0d10"/><circle cx="688" cy="402" r="6" fill="#0c0d10"/>
+      <g data-show="power" opacity="0"><rect x="712" y="378" width="7" height="22" rx="3" fill="#0a0c12"/><circle cx="715" cy="374" r="5" fill="#0a0c12"/><rect x="726" y="374" width="8" height="26" rx="3" fill="#0a0c12"/><circle cx="730" cy="369" r="5.5" fill="#0a0c12"/><path d="M712 386l-40 14 2 6z" fill="#fff3c0" opacity=".5"/></g></g>
+    <clipPath id="cw4"><rect x="554" y="164" width="212" height="272"/></clipPath>
+    ${snowIn(554,164,212,272,20,'cw5',8)}
+    <path d="M660 164v272M554 300h212" stroke="#efe6d2" stroke-width="8"/>
+    <rect x="530" y="446" width="260" height="14" fill="#efe6d2"/>
+  </g>
+  <!-- poster -->
+  <g ${hot('poster','Space poster')}>
+    <rect x="850" y="150" width="150" height="200" fill="#0f1a3a"/>${[0,1,2,3,4,5].map(i=>`<circle cx="${866+i*23}" cy="${170+(i*37)%150}" r="1.6" fill="#fff"/>`).join('')}
+    <circle cx="960" cy="190" r="22" fill="#e9dcc2"/><path d="M925 300l-6-70q6-30 21-44 15 14 21 44l-6 70z" fill="#f3e7cf"/><path d="M919 300l-14 20 20-6zM961 300l14 20-20-6z" fill="#b3202a"/><circle cx="940" cy="236" r="9" fill="#6fd0ff"/><path d="M932 304q8 20 16 0" fill="#ffb02e"/>
+    <rect x="850" y="150" width="150" height="200" fill="none" stroke="#d2ab55" stroke-width="4"/>
+  </g>
+  <!-- wardrobe -->
+  <g ${hot('wardrobe','Wardrobe with a padlock')}>
+    <rect x="140" y="104" width="350" height="30" fill="#4a2c19"/><rect x="150" y="130" width="330" height="590" fill="#6b4127"/>
+    <g data-hide="wardrobe"><rect x="166" y="150" width="144" height="550" fill="#5e3a22"/><rect x="320" y="150" width="144" height="550" fill="#5e3a22"/>
+      <rect x="186" y="176" width="104" height="220" fill="none" stroke="#7a4e30" stroke-width="5"/><rect x="340" y="176" width="104" height="220" fill="none" stroke="#7a4e30" stroke-width="5"/>
+      <rect x="186" y="420" width="104" height="250" fill="none" stroke="#7a4e30" stroke-width="5"/><rect x="340" y="420" width="104" height="250" fill="none" stroke="#7a4e30" stroke-width="5"/>
+      <rect x="296" y="396" width="12" height="40" rx="5" fill="#d2ab55"/><rect x="322" y="396" width="12" height="40" rx="5" fill="#d2ab55"/>
+      <path d="M304 438v-8a11 11 0 0122 0v8" stroke="#c9ced6" stroke-width="5" fill="none"/><rect x="296" y="436" width="38" height="44" rx="5" fill="#b3202a"/>
+      <g fill="#f3e7cf"><use href="#i-tree" x="299" y="442" width="8" height="8"/><use href="#i-star" x="308" y="442" width="8" height="8"/><use href="#i-bell" x="317" y="442" width="8" height="8"/><use href="#i-gift" x="326" y="442" width="7" height="8"/></g>
+      <rect x="302" y="456" width="26" height="16" rx="2" fill="#2a1408"/></g>
+    <g data-show="wardrobe" opacity="0"><rect x="166" y="150" width="298" height="550" fill="#1d120b"/><path d="M180 200h270" stroke="#9aa0a8" stroke-width="5"/>
+      <path d="M200 200l-20 30v220h80V230l-20-30z" fill="#1d4a2b"/><path d="M276 200l-18 26v200h70V226l-18-26z" fill="#b3202a"/><path d="M356 200l-16 24v170h64V224l-16-24z" fill="#d2ab55" opacity=".8"/>
+      <path d="M90 150l76 -10v580l-76 10z" fill="#5e3a22"/><path d="M540 150l-76 -10v580l76 10z" fill="#5e3a22"/>
+      <g data-hide="tookFkey"><path d="M420 240v40" stroke="#b3202a" stroke-width="3"/><circle cx="420" cy="292" r="10" fill="none" stroke="#e7c36a" stroke-width="5"/><path d="M420 302v30m0-10h8m-8 8h10" stroke="#e7c36a" stroke-width="5"/><path d="M410 240l10 8 10-8" fill="#b3202a"/></g></g>
+  </g>
+  <rect x="140" y="716" width="350" height="12" fill="#3b2114"/>
+  </g>
+  <g class="px2">
+  <rect y="680" width="1600" height="220" fill="url(#pFloor)"/><rect y="674" width="1600" height="10" fill="#0d2216"/>
+  <ellipse cx="1020" cy="810" rx="330" ry="62" fill="#c9a24a" opacity=".25"/><ellipse cx="1020" cy="810" rx="300" ry="52" fill="#5a1220"/>
+  <!-- bedside -->
+  <rect x="780" y="440" width="10" height="60" fill="#c9a24a"/><path d="M748 440h74l-14-56h-46z" fill="#f3e7cf"/><circle cx="785" cy="430" r="110" fill="url(#gWarmSoft)"/>
+  <rect x="740" y="500" width="160" height="200" fill="#6b4127"/><rect x="740" y="496" width="168" height="12" fill="#7a4e30"/>
+  <g ${hot('lnote','Note on the bedside table')} data-hide="tookLily"><path d="M808 498l6-22 64 6-4 18z" fill="#cfe0f0"/><path d="M820 486l44 4" stroke="#7a8fb0" stroke-width="2"/></g>
+  <g ${hot('bdrawer','Bedside drawer')}>
+    <g data-hide="bdrawerOpen"><rect x="752" y="520" width="136" height="60" fill="#7a4e30"/><circle cx="820" cy="550" r="7" fill="#d2ab55"/></g>
+    <g data-show="bdrawerOpen" opacity="0"><rect x="744" y="520" width="152" height="40" fill="#2a170d"/><rect x="744" y="556" width="152" height="54" fill="#7a4e30"/><circle cx="820" cy="582" r="7" fill="#d2ab55"/><use href="#i-star" x="790" y="526" width="26" height="26" fill="#ffd761" data-hide="star-bedroom"/></g>
+  </g>
+  <rect x="752" y="596" width="136" height="90" fill="none" stroke="#7a4e30" stroke-width="5"/>
+  <!-- bed -->
+  <g ${hot('bed','Bed')}>
+    <rect x="1440" y="360" width="40" height="390" fill="#5e3a22"/><rect x="1430" y="350" width="60" height="20" rx="6" fill="#6b4127"/>
+    <rect x="930" y="510" width="520" height="80" rx="12" fill="#f3ead6"/>
+    <path d="M940 540h500v80q0 60-20 120H940q-20-60-20-120z" fill="url(#pPlaid)"/><path d="M940 540h500" stroke="#f3e7cf" stroke-width="10"/>
+    <rect x="1310" y="470" width="130" height="62" rx="24" fill="#fffaf0"/>
+    <rect x="920" y="460" width="36" height="290" fill="#5e3a22"/>
+  </g>
+  <!-- toy -->
+  <rect x="560" y="690" width="70" height="60" rx="6" fill="#b3202a"/><rect x="574" y="650" width="42" height="42" rx="6" fill="#c9ced6"/><circle cx="586" cy="668" r="5" fill="#6fd0ff"/><circle cx="604" cy="668" r="5" fill="#6fd0ff"/><path d="M595 650v-14" stroke="#c9ced6" stroke-width="4"/><circle cx="595" cy="634" r="5" fill="#ffd36b"/>
+  </g>
+  <rect width="1600" height="900" fill="url(#gVig)"/>
+  </svg>`;
+}
+
+function svgHall(){
+  let bal='';for(let i=0;i<14;i++){const x=1080+i*40,y=700-i*38;bal+=`<rect x="${x}" y="${y}" width="40" height="${720-y+i*0}" fill="#e8dcc0" opacity="${.9-i*.01}"/><rect x="${x}" y="${y}" width="40" height="8" fill="#5e3a22"/><rect x="${x+16}" y="${y-100}" width="6" height="100" fill="#efe6d2"/>`}
+  let gar='';for(let i=0;i<14;i++){const x=1090+i*40,y=580-i*38;gar+=`<circle cx="${x}" cy="${y+Math.sin(i)*8}" r="12" fill="#1d4a2b"/><circle cx="${x+5}" cy="${y+4}" r="3.5" fill="${['#ff5a4e','#ffd36b','#6fd0ff'][i%3]}" class="tw" style="animation-delay:${i*.2}s"/>`}
+  return `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-label="Front hall">
+  <g class="px1">
+  <rect width="1600" height="700" fill="url(#pWall3)"/>
+  <rect y="470" width="1600" height="230" fill="#e8dcc0"/>${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${20+i*200}" y="496" width="170" height="180" fill="none" stroke="#d3c3a0" stroke-width="4"/>`).join('')}
+  <rect y="462" width="1600" height="12" fill="#cbb994"/><rect width="1600" height="30" fill="#efe6d2"/>
+  <!-- door frame -->
+  <rect x="600" y="100" width="400" height="610" fill="#efe6d2"/>
+  <path d="M680 230a120 120 0 01240 0z" fill="#0b1226"/>
+  <g clip-path="url(#cDoorGlass)"><rect data-show="countdown" opacity="0" class="sweep" x="400" y="100" width="260" height="620" fill="url(#gHead)"/>
+    <g data-show="porch" opacity="0"><rect x="600" y="100" width="400" height="620" fill="#ffcf73" opacity=".75"/></g>
+    <g data-show="finale" opacity="0"><circle class="siren" cx="640" cy="400" r="260" fill="url(#gBlue)"/><circle class="siren b" cx="960" cy="400" r="260" fill="url(#gRed)"/></g></g>
+  <clipPath id="cDoorGlass"><path d="M680 230a120 120 0 01240 0z"/><rect x="632" y="236" width="38" height="460"/><rect x="930" y="236" width="38" height="460"/></clipPath>
+  <path d="M800 112v118M716 160l84 70M884 160l-84 70" stroke="#efe6d2" stroke-width="5"/>
+  <rect x="632" y="236" width="38" height="460" fill="#0b1226" opacity=".85"/><rect x="930" y="236" width="38" height="460" fill="#0b1226" opacity=".85"/>
+  <rect x="632" y="236" width="38" height="460" fill="none" stroke="#efe6d2" stroke-width="4"/><rect x="930" y="236" width="38" height="460" fill="none" stroke="#efe6d2" stroke-width="4"/>
+  <!-- door -->
+  <g ${hot('door','Front door')}>
+    <rect x="680" y="236" width="240" height="464" fill="#7a1420"/>
+    ${[[700,260],[808,260],[700,400],[808,400],[700,560],[808,560]].map(([x,y])=>`<rect x="${x}" y="${y}" width="92" height="${y==400?140:120}" fill="none" stroke="#5a0e18" stroke-width="7"/>`).join('')}
+    <circle cx="800" cy="300" r="46" fill="none" stroke="#1d4a2b" stroke-width="20"/><circle cx="800" cy="300" r="46" fill="none" stroke="#2c6a3d" stroke-width="8" stroke-dasharray="5 9"/>${[0,1,2,3,4,5].map(i=>`<circle cx="${800+46*Math.cos(i*1.05)}" cy="${300+46*Math.sin(i*1.05)}" r="5" fill="#d2ab55"/>`).join('')}<path d="M788 340l12-10 12 10-4 24-8-14-8 14z" fill="#d2ab55"/>
+    <rect x="770" y="600" width="60" height="12" rx="2" fill="#c9a24a"/>
+    <rect x="880" y="420" width="26" height="26" rx="4" fill="#c9a24a"/><rect x="890" y="424" width="6" height="18" rx="2" fill="#5a3a12" data-hide="locked"/><rect x="884" y="430" width="18" height="6" rx="2" fill="#5a3a12" data-show="locked" opacity="0"/>
+    <circle cx="893" cy="478" r="13" fill="#d2ab55"/><circle cx="889" cy="474" r="4" fill="#fff3c0" opacity=".7"/>
+    <g data-show="bellsHung" opacity="0" id="hungBells"><path d="M893 490v20" stroke="#b3202a" stroke-width="4"/><g class="bellset"><use href="#i-bell" x="872" y="506" width="22" height="22" fill="#e2b14c"/><use href="#i-bell" x="890" y="512" width="22" height="22" fill="#d39b36"/><use href="#i-bell" x="880" y="524" width="22" height="22" fill="#e2b14c"/></g></g>
+  </g>
+  <!-- switch -->
+  <g ${hot('switch','Porch light switch')}>
+    <rect x="1000" y="410" width="46" height="72" rx="4" fill="#efe6d2" stroke="#c9b48b" stroke-width="2"/>
+    <rect x="1015" y="440" width="16" height="30" rx="3" fill="#d6c9ab" data-hide="porch"/><rect x="1015" y="422" width="16" height="30" rx="3" fill="#fffaf0" data-show="porch" opacity="0"/>
+    <text x="1023" y="400" text-anchor="middle" font-family="DM Sans" font-weight="700" font-size="13" fill="#5a1220">PORCH</text>
+  </g>
+  <!-- pendant lantern -->
+  <path d="M800 0v40" stroke="#222" stroke-width="3"/><path d="M780 40h40l10 50h-60z" fill="#2a2420"/><rect x="784" y="52" width="32" height="32" fill="#ffd27d"/><circle cx="800" cy="70" r="140" fill="url(#gWarmSoft)"/>
+  </g>
+  <g class="px2">
+  <rect y="700" width="1600" height="200" fill="url(#pFloor)"/><rect y="694" width="1600" height="10" fill="#2a170d"/>
+  <path d="M700 720h200l120 180H580z" fill="#7a1420"/><path d="M712 730h176l110 170H602z" fill="none" stroke="#c9a24a" stroke-width="3" opacity=".6"/>
+  <!-- stairs -->
+  <g ${hot('stairs','Staircase')}>${bal}<path d="M1060 560L1600 48" stroke="#5e3a22" stroke-width="16" stroke-linecap="round"/>${gar}
+    <rect x="1050" y="540" width="34" height="180" fill="#5e3a22"/><rect x="1044" y="530" width="46" height="18" rx="4" fill="#6b4127"/><circle cx="1067" cy="522" r="12" fill="#6b4127"/></g>
+  <!-- coat rack -->
+  <g ${hot('coats','Coat rack')}>
+    <rect x="300" y="200" width="12" height="500" fill="#3b2114"/><path d="M260 700h92" stroke="#3b2114" stroke-width="12"/><path d="M306 220l-40-14M306 220l40-14M306 240l-36 16M306 240l36 16" stroke="#3b2114" stroke-width="6"/>
+    <path d="M268 210q-50 10-56 120l8 200h64l12-200q-6-110-28-120z" fill="#b3202a"/><path d="M344 210q50 10 50 110l-4 170h-60l-6-170q0-100 20-110z" fill="#1d4a2b"/>
+    <path d="M300 226q-10 40-30 160" stroke="#f3e7cf" stroke-width="16"/><path d="M300 226q-10 40-30 160" stroke="#b3202a" stroke-width="16" stroke-dasharray="8 10"/>
+    <ellipse cx="306" cy="196" rx="34" ry="12" fill="#2a1408"/><path d="M286 196q20-34 40 0" fill="#2a1408"/>
+    <path d="M226 700v-56h26v44h26v12zM330 700v-56h26v44h26v12z" fill="#2a1d14"/><path d="M226 644h26M330 644h26" stroke="#e5ecf5" stroke-width="6"/>
+  </g>
+  <!-- side table -->
+  <rect x="440" y="560" width="150" height="12" fill="#5e3a22"/><rect x="452" y="572" width="10" height="128" fill="#5e3a22"/><rect x="568" y="572" width="10" height="128" fill="#5e3a22"/>
+  <rect x="508" y="480" width="12" height="80" fill="#c9a24a"/><path d="M478 480h74l-12-50h-50z" fill="#efe6d2"/><circle cx="515" cy="470" r="100" fill="url(#gWarmSoft)"/>
+  <ellipse cx="560" cy="552" rx="22" ry="8" fill="#1d4a2b"/>
+  </g>
+  <rect width="1600" height="900" fill="url(#gVig)"/>
+  </svg>`;
+}
+
+/* ================== ICONS ================== */
+const IC={
+  note:`<svg viewBox="0 0 64 64"><g transform="rotate(-7 32 32)"><rect x="14" y="8" width="36" height="48" fill="#f6ecd6" stroke="#c9b48b"/><path d="M20 20h24M20 28h24M20 36h18M20 44h12" stroke="#8a6b4a" stroke-width="2"/><path d="M42 44l3-3 3 3-3 4z" fill="#b3202a"/></g></svg>`,
+  dad:`<svg viewBox="0 0 64 64"><g transform="rotate(5 32 32)"><rect x="12" y="12" width="40" height="40" fill="#f2d46b"/><path d="M18 24h28M18 32h28M18 40h16" stroke="#8a6b1a" stroke-width="2"/><rect x="26" y="8" width="12" height="8" fill="#e8dcc0" opacity=".8"/></g></svg>`,
+  lily:`<svg viewBox="0 0 64 64"><g transform="rotate(-4 32 32)"><rect x="12" y="10" width="40" height="46" fill="#cfe0f0"/><path d="M18 22h28M18 30h28M18 38h20" stroke="#5a6f96" stroke-width="2"/><use href="#i-star" x="38" y="40" width="12" height="12" fill="#b3202a"/></g></svg>`,
+  flash:()=>`<svg viewBox="0 0 64 64"><g transform="rotate(-35 32 32)"><rect x="24" y="22" width="16" height="34" rx="3" fill="#b3202a"/><path d="M20 10h24l-4 14H24z" fill="#3a3e44"/><rect x="22" y="8" width="20" height="5" rx="2" fill="${S.f.flashReady?'#fff3c0':'#9aa0a8'}"/><rect x="29" y="32" width="6" height="9" rx="2" fill="#2a2d32"/></g>${S.f.flashReady?'<path d="M14 6l-8-4M8 14L2 12M20 4l-2-4" stroke="#ffd36b" stroke-width="3" stroke-linecap="round"/>':''}</svg>`,
+  batteries:`<svg viewBox="0 0 64 64"><g transform="rotate(-12 32 32)"><rect x="14" y="16" width="14" height="36" rx="3" fill="#2a2d32"/><rect x="14" y="16" width="14" height="14" rx="3" fill="#c98a2e"/><rect x="18" y="12" width="6" height="5" fill="#bbb"/><rect x="34" y="16" width="14" height="36" rx="3" fill="#2a2d32"/><rect x="34" y="16" width="14" height="14" rx="3" fill="#c98a2e"/><rect x="38" y="12" width="6" height="5" fill="#bbb"/></g></svg>`,
+  bells:`<svg viewBox="0 0 64 64"><path d="M8 18q24 14 48 0" stroke="#b3202a" stroke-width="4" fill="none"/><use href="#i-bell" x="8" y="20" width="20" height="20" fill="#e2b14c"/><use href="#i-bell" x="22" y="28" width="22" height="22" fill="#d39b36"/><use href="#i-bell" x="38" y="20" width="20" height="20" fill="#e2b14c"/></svg>`,
+  bkey:`<svg viewBox="0 0 64 64"><g transform="rotate(-30 32 32)"><circle cx="18" cy="32" r="10" fill="none" stroke="#4a4e55" stroke-width="5"/><path d="M28 32h28M48 32v8M54 32v6" stroke="#4a4e55" stroke-width="5"/></g><rect x="36" y="40" width="20" height="14" fill="#f6ecd6" transform="rotate(10 46 47)"/><path d="M40 47h12" stroke="#8a6b4a" stroke-width="2" transform="rotate(10 46 47)"/></svg>`,
+  fkey:`<svg viewBox="0 0 64 64"><g transform="rotate(-30 32 32)"><circle cx="18" cy="32" r="10" fill="none" stroke="#e2b14c" stroke-width="5"/><path d="M28 32h28M48 32v8M54 32v6M42 32v5" stroke="#e2b14c" stroke-width="5"/></g><path d="M8 14l10 8 4-12z" fill="#b3202a"/><path d="M8 14l-2 14 10-6z" fill="#8a1622"/></svg>`,
+  star:`<svg viewBox="0 0 40 40"><use href="#i-star" width="40" height="40" fill="#ffd761"/></svg>`
+};
+const icon=id=>{const v=IC[ITEMS[id].ic];return typeof v=='function'?v():v};
+
+/* ================== STORY TEXT ================== */
+const MOM=`<div class="paper"><p>Sweetheart,</p><p>If you're reading this, you slept through ALL the alarms, and in the rush to the airport we thought you were in the other car. We are so, so sorry. We're turning around, but the roads are terrible, so it might take a while.</p><p>Please lock the front door. The spare key isn't under the mat anymore. I hid it where the milk sleeps.</p><p>Stay warm. Don't eat all the cookies.</p><p class="sig">Love, Mom</p></div>`;
+const DAD=`<div class="paper yellow"><p>Note to everyone: I moved the spare front-door key. It's in Lily's wardrobe now, the only lock in this house that nobody can break.</p><p>P.S. If the upstairs lights go off AGAIN, the fuse box is in the basement. The basement key is hiding behind something that has a face but no eyes, and two hands but no arms. It never stops working, and it tells you when dinner is ready.</p><p class="sig">— Dad</p></div>`;
+const LILY=`<div class="paper"><p>KEEP OUT OF MY WARDROBE. Yes, YOU.</p><p>I changed the code and I'm not telling you what it is.</p><p>...Okay, one hint, because it's Christmas. Every symbol on my lock is painted in glow paint somewhere in the basement, right next to its number. You'll need a light to find them. Read them in the order the lock shows.</p><p class="sig">— Lily</p></div>`;
+
+const ITEMS={
+  note:{name:"Mom's note",ic:'note',desc:'The note Mom left on the mantel.',read:()=>MOM},
+  dad:{name:"Dad's note",ic:'dad',desc:'A yellow sticky note from inside the fridge. It contains a riddle.',read:()=>DAD},
+  lily:{name:"Lily's note",ic:'lily',desc:'Your sister\'s note about her wardrobe lock.',read:()=>LILY},
+  flashlight:{name:'Flashlight',ic:'flash',desc:()=>S.f.flashReady?'Batteries in. It works! A strong, warm beam.':'A heavy red flashlight. You click the switch. Nothing happens. It\'s empty.'},
+  batteries:{name:'Batteries',ic:'batteries',desc:'Two big batteries from the kitchen drawer. They look new.'},
+  bells:{name:'Sleigh bells',ic:'bells',desc:'A string of brass sleigh bells from the tree. They jingle at the smallest touch. Loud enough to wake up the whole street.'},
+  bkey:{name:'Iron key',ic:'bkey',desc:'An old iron key with a paper tag that says BASEMENT.'},
+  fkey:{name:'Front-door key',ic:'fkey',desc:'A shiny brass key on a red ribbon: the spare key for the front door!'}
+};
+
+/* ================== STATE ================== */
+const KEY='leftathome-v1';
+const fresh=()=>({started:false,room:'living',inv:[],f:{},clues:[],stars:[],hints:0,hl:{},elapsed:0,seen:{},closeCalls:0});
+let S;try{S=JSON.parse(sessionStorage.getItem(KEY))}catch(e){}
+if(!S||!S.f)S=fresh();
+const T={};// transient flags
+const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const has=id=>S.inv.includes(id);
+const flag=k=>!!(S.f[k]||T[k]);
+const CLUES=['note','print','riddle','magnet','sym-tree','sym-star','sym-bell','sym-gift','lily','window'];
+const STARS=['living','kitchen','basement','bedroom'];
+const ROOMS=[['bedroom','Bedroom'],['living','Living'],['hall','Hall'],['kitchen','Kitchen'],['basement','Basement']];
+const RNAME={living:'Living Room',kitchen:'Kitchen',basement:'Basement',bedroom:"Lily's Bedroom",hall:'Front Hall'};
+const STAGES=['Something Is Not Right','Search the House','The Mystery','The Final Challenge','The End'];
+
+const unlocked={living:()=>true,kitchen:()=>S.f.note,basement:()=>S.f.bopen,bedroom:()=>S.f.power,hall:()=>S.f.window&&S.f.called&&has('fkey')||S.f.done};
+const lockMsg={
+  kitchen:'Not yet. First find out what is going on. Something in the living room might explain it.',
+  basement:'The basement door is locked with a heavy padlock. You need a key.',
+  bedroom:"Upstairs has been pitch-dark since the lights went out with a loud pop. You can't even see the stairs. Someone needs to fix the power.",
+  hall:()=>{const m=[];if(!has('fkey')&&!S.f.locked)m.push('the spare front-door key');if(!S.f.window)m.push('a clear idea of what is happening outside');if(!S.f.called)m.push('help on the way');return `The front hall is cold and dark, and the front door is unlocked. Before you go in there, you need: ${m.join(', ')}.`}
+};
+
+/* ================== MISSIONS ================== */
+function mission(){
+  const f=S.f;
+  if(!f.note)return{id:'m1',st:1,t:'Something feels wrong. Search the living room for a clue.',h:[['Families leave messages where everybody walks past. Look near the warmest spot in the room.'],['There is an envelope on the mantel, above the fireplace.','note']]};
+  if(!f.riddle)return{id:'m2',st:2,t:'Mom hid the spare key "where the milk sleeps". Go to the kitchen and find it.',h:[['Use the house map at the bottom to go to the kitchen. Where do people keep milk cold?'],['Open the refrigerator in the kitchen.','fridge']]};
+  if(!has('bkey')&&!f.bopen)return{id:'m3',st:2,t:"Solve Dad's riddle: a face with no eyes, two hands with no arms.",h:[['It never stops working, and it tells you the time.'],['Look behind the clock on the kitchen wall.','clock']]};
+  if(!f.bopen)return{id:'m4',st:2,t:'Unlock the basement with the old iron key.',h:[['Which door in the kitchen has a padlock on it?','bdoor'],['Tap the basement door and choose the iron key from your bag.','bdoor']]};
+  if(!f.light){
+    let h;
+    if(!has('flashlight')&&!f.flashReady)h=[['You need a light. Did you open everything under the Christmas tree?'],['The red present with the gold ribbon in the living room is for you.','present']];
+    else if(!f.flashReady&&!has('batteries'))h=[['A flashlight is useless without batteries. Every kitchen has one drawer full of random things.'],['Check the drawer on the left, next to the fridge.','drawer']];
+    else if(!f.flashReady)h=[['You have a flashlight and batteries. Can you put them together?'],['Tap the flashlight in your bag and choose "Put the batteries in".']];
+    else h=[['Go down to the basement and tap anywhere in the dark.'],['When the game asks what to use, choose the flashlight.']];
+    return{id:'m5'+(f.flashReady?'b':has('flashlight')?'a':''),st:2,t:f.flashReady&&f.bopen?'The basement is pitch-black. Use your flashlight down there.':'The basement is pitch-black. You need a working light.',h};
+  }
+  if(!f.power)return{id:'m6',st:2,t:'Find the fuse box and bring the power back.',h:[['Dad says the fuse box is in the basement. They are usually grey metal boxes near the stairs.'],['Move your light to the wall next to the stairs and flip the switch.','fuse']]};
+  if(!f.wardrobe)return{id:'m7',st:3,t:"The lights are back upstairs. Get the spare key out of Lily's locked wardrobe.",h:[['Lily left a note on her bedside table.','lnote'],['Each symbol on the lock was painted in the basement, next to a number. Look at the furnace, the boxes, the washing machine and the paint cans.'],['The lock reads tree, star, bell, gift. Find the number next to each symbol and put them in that order.']]};
+  if(!f.window)return{id:'m8',st:3,t:'You hear an engine outside. Look out of the bedroom window.',h:[['Something is happening in the street.'],['Tap the window in Lily\'s bedroom.','bwin']]};
+  if(!f.called)return{id:'m9',st:3,t:'Call for help on the kitchen phone.',h:[['The power is back, so the cordless phone in the kitchen works again.','phone'],['The emergency number is on a fridge magnet.','magnet'],['Dial 9-1-1, then press Call.']]};
+  if(!f.done){const d=[f.locked?'Door locked ✓':'Lock the door',f.bellsHung?'Bells hung ✓':'Make some noise',f.porch?'Porch light on ✓':'Turn on the lights'];
+    return{id:'m10',st:4,t:S.room=='hall'?d.join(' · '):'Go to the front hall and get ready before nine o\'clock.',h:[['The police told you three things: lock the door, make some noise, and turn on the lights.'],['Use the front-door key on the door, hang the sleigh bells on the handle, and flip the porch switch next to the door.','door']]}}
+  return{id:'end',st:5,t:'Merry Christmas.',h:[['You did it!']]};
+}
+
+/* ================== RENDER ================== */
+const stage=$('#stage');
+const scenes={living:svgLiving,kitchen:svgKitchen,basement:svgBasement,bedroom:svgBedroom,hall:svgHall};
+for(const k in scenes){const d=document.createElement('div');d.className='scene';d.id='sc-'+k;d.innerHTML=scenes[k]();stage.append(d)}
+$('#introCam').innerHTML=svgExt(false);
+$('#endCam').innerHTML=svgExt(true);
+$('#pips').innerHTML='<i></i>'.repeat(5);
+let lastMission='';
+function render(){
+  $$('[data-show]').forEach(e=>{const on=flag(e.dataset.show);e.style.opacity=on?1:0;e.style.pointerEvents=on?'':'none'});
+  $$('[data-hide]').forEach(e=>e.classList.toggle('hide',flag(e.dataset.hide)));
+  // map
+  $('#map').innerHTML=ROOMS.map(([k,n])=>{const u=unlocked[k]();return `<button class="room r-${k} ${S.room==k?'cur':''} ${u?'':'lock'} ${u&&!S.seen['u-'+k]?'new':''}" data-room="${k}" aria-label="${RNAME[k]}${u?'':' (locked)'}">${u?'':'<svg><use href="#i-lock"/></svg>'}${n}</button>`}).join('');
+  // inventory
+  const n=Math.max(6,S.inv.length);
+  $('#inv').innerHTML=Array.from({length:n},(_,i)=>{const id=S.inv[i];return id?`<button class="slot full" data-item="${id}" aria-label="${ITEMS[id].name}" title="${ITEMS[id].name}">${icon(id)}</button>`:'<div class="slot"></div>'}).join('');
+  // stars
+  $('#stars').innerHTML=STARS.map(k=>`<svg class="${S.stars.includes(k)?'':'off'}"><use href="#i-star" fill="#ffd761"/></svg>`).join('')+`<span>${S.stars.length}/4 gold stars</span>`;
+  // mission
+  const m=mission();
+  $('#stageName').textContent=`Stage ${m.st} of 5 · ${STAGES[m.st-1]}`;
+  $$('#pips i').forEach((p,i)=>{p.className=i+1<m.st?'on':i+1==m.st?'now':''});
+  if(m.t!==lastMission){const el=$('#mtext');el.textContent=m.t;el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');lastMission=m.t}
+  save();
+}
+
+/* ================== DIALOG ================== */
+const dlg=$('#dlg'),card=$('#card');let dlgClose=null;
+function say(o){
+  dlgClose=o.onClose||null;
+  const acts=(o.actions||[]).map((a,i)=>`<button class="btn ${a.ghost?'ghost':''}" data-a="${i}">${a.t}</button>`).join('');
+  const use=o.use&&S.inv.length?`<div class="use"><div class="lab">${o.useLabel||'Use something from your bag?'}</div><div class="items">${S.inv.map(id=>`<button class="ub" data-use="${id}">${icon(id)}${ITEMS[id].name}</button>`).join('')}</div><div class="fb" id="fb"></div></div>`:'';
+  card.innerHTML=`<button class="x" aria-label="Close">×</button><h3 id="dlgT">${o.title}</h3><div class="row">${o.icon?`<div class="ico">${o.icon}</div>`:''}<div style="flex:1">${o.text?`<p>${o.text}</p>`:''}${o.html||''}</div></div>${use}${acts?`<div class="acts">${acts}</div>`:''}`;
+  dlg.classList.add('on');
+  card._o=o;
+  setTimeout(()=>{(card.querySelector('.acts .btn')||card.querySelector('.x')).focus({preventScroll:true})},60);
+}
+function close(){dlg.classList.remove('on');const c=dlgClose;dlgClose=null;if(c)c();}
+card.addEventListener('click',e=>{
+  const o=card._o;
+  if(e.target.closest('.x'))return close();
+  const a=e.target.closest('[data-a]');
+  if(a){const act=o.actions[+a.dataset.a];if(!act.keep)close();act.fn&&act.fn(a);return}
+  const u=e.target.closest('[data-use]');
+  if(u){const r=o.use(u.dataset.use,u);if(r===false||typeof r=='string'){u.classList.remove('bad');void u.offsetWidth;u.classList.add('bad');const fb=$('#fb');fb.className='fb no';fb.textContent=typeof r=='string'?r:"That won't help here.";sfx.no()}}
+});
+dlg.addEventListener('click',e=>{if(e.target===dlg)close()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&dlg.classList.contains('on'))close()});
+let toastT;function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),2400)}
+
+/* ================== ACTIONS ================== */
+function fly(fromEl,toEl,html,done){
+  if(!fromEl||!toEl){done&&done();return}
+  const a=fromEl.getBoundingClientRect(),b=toEl.getBoundingClientRect();
+  const d=document.createElement('div');d.className='fly';d.innerHTML=html;
+  const x0=a.left+a.width/2-28,y0=a.top+a.height/2-28;d.style.left=x0+'px';d.style.top=y0+'px';document.body.append(d);
+  const dx=b.left+b.width/2-28-x0,dy=b.top+b.height/2-28-y0;
+  const an=d.animate([{transform:'translate(0,0) scale(.5)',opacity:0},{transform:'translate(0,-50px) scale(1.3)',opacity:1,offset:.3},{transform:`translate(${dx}px,${dy}px) scale(.8)`,opacity:1}],{duration:REDUCED?10:1100,easing:'cubic-bezier(.5,0,.2,1)'});
+  an.onfinish=()=>{d.remove();done&&done()};
+}
+function take(id,src){
+  if(has(id))return;S.inv.push(id);render();
+  const slot=$(`#inv [data-item="${id}"]`);slot.classList.add('arr');
+  fly(src,slot,icon(id),()=>{slot.classList.remove('arr');slot.classList.add('pop')});
+  sfx.pick();toast(`Added to your bag: ${ITEMS[id].name}`);
+}
+function drop(id){S.inv=S.inv.filter(x=>x!==id)}
+function clue(id){if(!S.clues.includes(id)){S.clues.push(id);setTimeout(()=>toast(`Clue noted · ${S.clues.length} of ${CLUES.length}`),400)}}
+function star(room,src){
+  if(S.stars.includes(room))return;S.stars.push(room);S.f['star-'+room]=1;render();
+  fly(src,$('#stars'),IC.star);sfx.chime();toast(`Gold star ornament found · ${S.stars.length} of 4`);
+}
+function unlockFx(room){S.seen['u-'+room]=0;sfx.ok();setTimeout(()=>toast(`New room open: ${RNAME[room]}`),900)}
+function hotEl(id){return $(`#sc-${S.room} [data-hot="${id}"]`)}
+function glint(id){
+  const el=hotEl(id);if(!el)return;const b=el.getBBox();const svg=el.ownerSVGElement;
+  const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('class','ring');c.setAttribute('cx',b.x+b.width/2);c.setAttribute('cy',b.y+b.height/2);c.setAttribute('r',Math.max(40,Math.min(160,Math.max(b.width,b.height)/2)));svg.append(c);setTimeout(()=>c.remove(),5200);
+}
+
+/* ================== HOTSPOTS ================== */
+const HOT={
+  /* living */
+  note(el){
+    if(S.f.tookNote)return say({title:'The mantel',text:'Just candles and the family photos now.'});
+    say({title:'An envelope',icon:IC.note,text:'A cream envelope leans against a candle. On the front, in Mom\'s writing: <i>"To whoever is still asleep upstairs."</i>',html:MOM,actions:[{t:'Take the note',fn:()=>{S.f.tookNote=1;S.f.note=1;clue('note');take('note',el);unlockFx('kitchen');render()}}]});
+  },
+  tree(el){
+    if(!S.f.tookBells)return say({title:'The Christmas tree',icon:IC.bells,text:'The tree smells like a forest. Lights blink softly, and a string of brass sleigh bells hangs on one branch. They jingle when you touch them.',actions:[{t:'Take the sleigh bells',fn:()=>{S.f.tookBells=1;sfx.jingle();take('bells',el);render()}},{t:'Leave them',ghost:true}]});
+    const n=S.stars.length;
+    say({title:'The Christmas tree',text:n==4?'All four gold stars are back on the tree. It looks perfect.':`Something is missing. Mom's four gold star ornaments aren't on the tree. Maybe they are hidden around the house. (${n} of 4 found)`});
+  },
+  present(el){
+    if(S.f.presentOpen)return say({title:'The present',text:'Just wrapping paper and a ribbon now.'});
+    say({title:'A red present',text:'The tag says: <i>"For the bravest person in this house. Open me early. Batteries NOT included!"</i>',actions:[{t:'Open it',fn:()=>{S.f.presentOpen=1;sfx.paper();render();setTimeout(()=>say({title:'A flashlight!',icon:IC.flash(),text:'Inside is a heavy red flashlight. You click the switch. Nothing happens. The tag was right: no batteries.',actions:[{t:'Take the flashlight',fn:()=>take('flashlight',el)}]}),450)}},{t:'Not now',ghost:true}]});
+  },
+  photo(){say({title:'The family photo',text:'Last Christmas: the whole family squeezed onto the stairs. Mom, Dad, Lily, the cousins, and you in the front, half-blinking. Tonight the house feels very big without them.'})},
+  window(){clue('print');say({title:'The window',text:'Snow is falling on Holly Lane. Then you see it: a glove print on the glass. <b>On the outside.</b> Below the window there are fresh boot prints in the snow, and they go around to the back of the house. Somebody was looking in here, not long ago.'});render()},
+  cushion(el){
+    if(!S.f['star-living']){sfx.paper();say({title:'The sofa',text:'One cushion is not lying flat. You lift it and something gold is shining underneath: one of Mom\'s star ornaments!',icon:IC.star,actions:[{t:'Take the gold star',fn:()=>star('living',el)}]})}
+    else say({title:'The sofa',text:'Big, green and very comfortable. Not the time for a nap.'});
+  },
+  fire(){say({title:'The fireplace',text:'The fire is low but still warm. Someone forgot to put it out when they left. The crackling is the only friendly sound in the house.'})},
+  /* kitchen */
+  fridge(el){
+    T.fridgeOpen=1;render();sfx.fridge();
+    if(!S.f.tookDad)say({title:'The refrigerator',text:'Milk, leftover turkey, a very large ham. No key. But taped to the milk shelf is a yellow sticky note from Dad.',html:DAD,onClose:()=>{T.fridgeOpen=0;render()},actions:[{t:'Take Dad\'s note',fn:()=>{S.f.tookDad=1;S.f.riddle=1;clue('riddle');T.fridgeOpen=0;take('dad',el);render()}}]});
+    else say({title:'The refrigerator',text:'Cold, bright and full of food for a family that isn\'t here.',onClose:()=>{T.fridgeOpen=0;render()}});
+  },
+  magnet(){clue('magnet');say({title:'Fridge magnets',text:'A child\'s drawing of the house, and a card held up by a green magnet: <b>IN AN EMERGENCY, DIAL 911.</b> Under it, smaller: <i>Holly Lane Pizza: 555-0187.</i>'});render()},
+  clock(el){
+    if(!S.f.riddle)return say({title:'The kitchen clock',text:'Tick, tock. It\'s 8:14 in the evening. The clock is much too loud in an empty house.'});
+    if(S.f.tookBkey)return say({title:'The kitchen clock',text:'Tick, tock. It will be nine o\'clock soon.'});
+    say({title:'The kitchen clock',text:'A face with no eyes. Two hands with no arms. It never stops working. You lift the clock off its nail, and behind it, hanging on a string, is an old iron key with a tag: <b>BASEMENT</b>.',icon:IC.bkey,actions:[{t:'Take the key',fn:()=>{S.f.tookBkey=1;take('bkey',el);sfx.ok();render()}}]});
+  },
+  drawer(el){
+    T.drawerOpen=1;render();sfx.drawer();
+    const close2=()=>{T.drawerOpen=0;render()};
+    if(!S.f.tookBatt)say({title:'The kitchen drawer',text:'Rubber bands, birthday candles, a broken can opener, three takeaway menus... and two big batteries that still look new.',icon:IC.batteries,onClose:close2,actions:[{t:'Take the batteries',fn:()=>{S.f.tookBatt=1;close2();take('batteries',el)}}]});
+    else say({title:'The kitchen drawer',text:'Rubber bands, birthday candles and a broken can opener. Nothing else useful.',onClose:close2});
+  },
+  jar(el){
+    if(!S.f['star-kitchen']){sfx.paper();say({title:'The cookie jar',text:'You lift the lid, just to check. Under the cookies there\'s a gold star ornament. So that\'s where Lily hides things.',icon:IC.star,actions:[{t:'Take the gold star',fn:()=>star('kitchen',el)}]})}
+    else say({title:'The cookie jar',text:'Mom said don\'t eat ALL the cookies. You eat one. That\'s not all.'});
+  },
+  stove(){say({title:'The stove',text:'Cold. A big pot of soup is waiting for tomorrow. Christmas lunch is going to be huge, if everyone gets home.'})},
+  table(){say({title:'The table',text:'A plate of cookies and a glass of milk with a napkin: <i>"FOR SANTA. DO NOT TOUCH."</i> Someone set this up before they ran out of the door.'})},
+  phone(){
+    if(!S.f.power)return say({title:'The telephone',text:'You pick it up. Silence. It\'s a cordless phone, and the little light on the base is off. No electricity, no phone.'});
+    if(S.f.called)return say({title:'The telephone',text:'The line is working. Help is on its way. Now you have to do your part.'});
+    dial();
+  },
+  bdoor(el){
+    if(S.f.bopen)return goRoom('basement');
+    say({title:'The basement door',text:'A heavy padlock hangs on the basement door. A small sign says MIND THE STEP.',useLabel:'Try something from your bag:',use:(id)=>{
+      if(id!=='bkey')return "That doesn't open a padlock.";
+      close();drop('bkey');S.f.bopen=1;sfx.unlock();render();unlockFx('basement');
+      setTimeout(()=>say({title:'Click.',text:'The old key turns, the padlock falls open, and cold air comes up from below. The stairs disappear into total darkness.',actions:[{t:'Go down to the basement',fn:()=>goRoom('basement')},{t:'Stay in the kitchen',ghost:true}]}),300);return true}});
+  },
+  /* basement */
+  fuse(){
+    if(S.f.power)return say({title:'The fuse box',text:'The main switch is up and a little green light is on. The house hums quietly above you.'});
+    say({title:'The fuse box',text:'A grey metal box. Inside, one big switch is down, and it\'s labelled UPSTAIRS in Dad\'s handwriting.',actions:[{t:'Flip the switch',fn:()=>{S.f.power=1;sfx.power();render();unlockFx('bedroom');setTimeout(()=>say({title:'The power is back!',text:'With a heavy CLUNK, the house wakes up. Above your head, the fridge hums, lights come back on upstairs, and the stairs to the bedrooms are lit again. The basement bulb, of course, is still broken.'}),500)}}]});
+  },
+  washer(){clue('sym-bell');say({title:'The washing machine',text:'Someone has painted on it in glow paint. In your flashlight beam it shines softly: a <b>bell</b>, and next to it, the number <b>7</b>.'});render()},
+  box(){clue('sym-star');say({title:'Christmas boxes',text:'Boxes of old decorations. On the side of one, painted in glow paint: a <b>star</b> and the number <b>3</b>.'});render()},
+  can(){clue('sym-gift');say({title:'Paint cans',text:'Old paint cans. One of them has a glowing <b>gift box</b> painted on it, and next to it the number <b>1</b>.'});render()},
+  furnace(){clue('sym-tree');say({title:'The furnace',text:'The old furnace breathes and glows like a sleeping dragon. It\'s actually just warm and noisy. On its side, in glow paint: a <b>Christmas tree</b> and the number <b>9</b>.'});render()},
+  shelfstar(el){
+    if(!S.f['star-basement']){say({title:'The top shelf',text:'Behind an old jar of nails, something catches your light: a gold star ornament!',icon:IC.star,actions:[{t:'Take the gold star',fn:()=>star('basement',el)}]})}
+    else say({title:'The top shelf',text:'Jars of nails and screws. Dad\'s collection.'});
+  },
+  /* bedroom */
+  lnote(el){say({title:'A note on the bedside table',icon:IC.lily,text:'It\'s from your sister.',html:LILY,actions:[{t:'Take the note',fn:()=>{S.f.tookLily=1;clue('lily');take('lily',el);render()}}]})},
+  bdrawer(el){
+    T.bdrawerOpen=1;render();sfx.drawer();const c2=()=>{T.bdrawerOpen=0;render()};
+    if(!S.f['star-bedroom'])say({title:'The bedside drawer',text:'Hair clips, a diary with a lock, and a gold star ornament. Lily "borrowed" it from the tree.',icon:IC.star,onClose:c2,actions:[{t:'Take the gold star',fn:()=>{c2();star('bedroom',el)}}]});
+    else say({title:'The bedside drawer',text:'Hair clips and a diary with a lock. You don\'t touch the diary. You\'re not crazy.',onClose:c2});
+  },
+  bwin(){
+    S.f.window=1;clue('window');sfx.engine();render();
+    say({title:'Out of the window',text:'A grey van is parked across the street with its lights off. Two men in dark coats are walking from house to house, checking a list with a flashlight. The taller one points straight at your house and holds up nine fingers.',html:`<p><b>Nine o'clock.</b> They think the house is empty. The glove print, the boot prints... it all makes sense now. You have less than an hour.</p>`});
+  },
+  wardrobe(el){
+    if(S.f.wardrobe){
+      if(!S.f.tookFkey)return say({title:'The wardrobe',icon:IC.fkey,text:'Coats, a very sparkly party dress and, on a little hook, a brass key on a red ribbon.',actions:[{t:'Take the front-door key',fn:()=>{S.f.tookFkey=1;take('fkey',el);render()}}]});
+      return say({title:'The wardrobe',text:'Lily\'s clothes. Nothing else you need here.'});
+    }
+    padlock(el);
+  },
+  poster(){say({title:'Space poster',text:'"Next stop: the Moon." Lily wants to be an astronaut. Tonight, you would be happy just to get through Christmas Eve.'})},
+  bed(){say({title:'The bed',text:'A red-and-green plaid quilt, perfectly made. Lily makes her bed every day. You never do.'})},
+  /* hall */
+  door(el){
+    if(S.f.done)return;
+    say({title:'The front door',text:'The big red front door. '+(S.f.locked?'The deadbolt is locked. ':'The deadbolt is open. Anyone could walk in. ')+(S.f.bellsHung?'The sleigh bells are hanging on the handle.':''),useLabel:'Use something from your bag:',use:(id)=>{
+      if(id==='fkey'){drop('fkey');S.f.locked=1;sfx.unlock();close();render();toast('The deadbolt slides into place. Locked.');checkFinal();return true}
+      if(id==='bells'){drop('bells');S.f.bellsHung=1;sfx.jingle();close();render();const b=$('#hungBells .bellset');b.classList.remove('jingle');void b.getBBox();b.classList.add('jingle');toast('Bells on the handle. Nobody can open it quietly now.');checkFinal();return true}
+      if(id==='flashlight')return 'You shine the flashlight at the door. It\'s still a door.';
+      return "That won't help with the door.";
+    }});
+  },
+  switch(){
+    if(S.f.porch)return say({title:'Porch light',text:'The porch light is on. The whole front garden is bright as day.'});
+    S.f.porch=1;sfx.power();render();toast('Porch light on. The front steps are bright as day.');checkFinal();
+  },
+  coats(){say({title:'The coat rack',text:'Only your coat and hat are left. Everyone else grabbed theirs in the rush. Your boots are still wet from yesterday\'s snowball fight.'})},
+  stairs(){say({title:'The staircase',text:'The garland on the banister still smells like pine. This is where the family photo was taken last year.'})},
+};
+
+/* ---- flashlight combine / inspect ---- */
+function inspect(id,el){
+  const it=ITEMS[id];const acts=[];
+  if(id==='flashlight'&&!S.f.flashReady&&has('batteries'))acts.push({t:'Put the batteries in',fn:()=>{drop('batteries');S.f.flashReady=1;sfx.click();render();$(`#inv [data-item="flashlight"]`).classList.add('pop');say({title:'Let there be light',icon:IC.flash(),text:'Click. A warm, strong beam. Now you can go anywhere in this house.'})}});
+  if(id==='batteries'&&has('flashlight')&&!S.f.flashReady)acts.push({t:'Put them in the flashlight',fn:()=>{drop('batteries');S.f.flashReady=1;sfx.click();render();say({title:'Let there be light',icon:IC.flash(),text:'Click. A warm, strong beam. Now you can go anywhere in this house.'})}});
+  say({title:it.name,icon:icon(id),text:typeof it.desc=='function'?it.desc():it.desc,html:it.read?it.read():'',actions:acts});
+}
+
+/* ---- basement light ---- */
+const lightC=$('#lightC'),beam=$('#beamGlow'),darkCatch=$('#darkCatch');
+function setLight(on){
+  T.light=on;const r=on?(matchMedia('(pointer:coarse)').matches?260:210):0;
+  lightC.setAttribute('r',r);beam.setAttribute('r',r*.9);darkCatch.style.pointerEvents=on?'none':'auto';
+}
+darkCatch.addEventListener('click',()=>{
+  if(S.room!=='basement')return;
+  say({title:'Total darkness',text:'You can\'t see anything. Not your hands, not the stairs. Somewhere in the dark, the furnace is breathing.',useLabel:'Use something from your bag:',use:(id)=>{
+    if(id!=='flashlight')return "That won't help in the dark.";
+    if(!S.f.flashReady)return 'Click. Nothing. It needs batteries.';
+    close();S.f.light=1;setLight(true);sfx.click();render();toast('Move your pointer or tap to aim the light.');return true}});
+});
+const bsvg=$('#sc-basement svg');
+function aim(e){if(!T.light)return;const pt=bsvg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(bsvg.getScreenCTM().inverse());lightC.setAttribute('cx',p.x);lightC.setAttribute('cy',p.y);beam.setAttribute('cx',p.x);beam.setAttribute('cy',p.y)}
+bsvg.addEventListener('pointermove',aim);bsvg.addEventListener('pointerdown',aim);
+
+/* ---- phone ---- */
+function dial(){
+  let num='';
+  say({title:'The telephone',text:'You hear a dial tone. Who are you going to call?',html:`<div class="screen" id="scr">&nbsp;</div><div class="pad">${[1,2,3,4,5,6,7,8,9,'✕',0,'⌫'].map(k=>`<button data-k="${k}" aria-label="${k=='✕'?'Clear':k=='⌫'?'Delete':k}">${k}</button>`).join('')}</div><div class="fb" id="pfb"></div>`,actions:[{t:'Call',keep:true,fn:()=>call(num)},{t:'Hang up',ghost:true}]});
+  const scr=$('#scr');
+  card.querySelector('.pad').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;sfx.beep(k);
+    if(k=='✕')num='';else if(k=='⌫')num=num.slice(0,-1);else if(num.length<10)num+=k;scr.textContent=num||' '});
+  function call(n){const fb=$('#pfb');const d=n.replace(/\D/g,'');
+    if(d==='911'){S.f.called=1;sfx.ok();render();
+      say({title:'"Emergency services. What\'s happening?"',text:'You explain everything: you\'re alone, the van, the two men with the list, the nine fingers.',html:`<div class="hint">"Okay. Stay calm, you're doing great. All our cars are stuck in the snow tonight, but one is on its way to Holly Lane right now. While you wait, I need you to do three things: <b>lock the front door, make some noise, and turn on the lights.</b> Can you do that?"</div>`,actions:[{t:'"Yes. I can do that."',fn:()=>{unlockFx('hall');setTimeout(()=>toast('The front hall is open'),900)}}]});
+    }else if(d==='5550187'){fb.className='fb no';fb.textContent='"Holly Lane Pizza! Sorry, we\'re closed on Christmas Eve." Click.'}
+    else if(!d){fb.className='fb no';fb.textContent='Dial a number first.'}
+    else{fb.className='fb no';fb.textContent='"The number you have dialled is not in service." Maybe check the fridge.';sfx.no()}}
+}
+
+/* ---- padlock ---- */
+function padlock(el){
+  const syms=['tree','star','bell','gift'];const v=[0,0,0,0];
+  say({title:"Lily's wardrobe",text:'A heavy red padlock with four number wheels. Above each wheel there is a little symbol.',html:`<div class="lock" id="lockui">${syms.map((s,i)=>`<div class="dial"><div class="sym"><svg viewBox="0 0 40 40"><use href="#i-${s}" fill="currentColor"/></svg></div><button data-d="${i}" data-s="1" aria-label="${s} up">▲</button><output id="d${i}">0</output><button data-d="${i}" data-s="-1" aria-label="${s} down">▼</button></div>`).join('')}</div><div class="fb" id="lfb"></div>`,
+    actions:[{t:'Try the code',keep:true,fn:()=>{
+      if(v.join('')==='9371'){S.f.wardrobe=1;sfx.unlock();render();say({title:'The lock clicks open!',icon:IC.fkey,text:'Tree 9, star 3, bell 7, gift 1. The wardrobe doors swing open. Between the coats, on a little hook, hangs a brass key on a red ribbon.',actions:[{t:'Take the front-door key',fn:()=>{S.f.tookFkey=1;take('fkey',el);render()}}]})}
+      else{const fb=$('#lfb');fb.className='fb no';fb.textContent=S.clues.filter(c=>c.startsWith('sym')).length<4&&!S.f.light?'It doesn\'t open. Lily\'s note says the numbers are somewhere in the basement.':'The lock doesn\'t move. Check the order: tree, star, bell, gift.';sfx.no();$('#lockui').classList.remove('wiggle');void $('#lockui').offsetWidth;$('#lockui').classList.add('wiggle')}}},{t:'Leave it',ghost:true}]});
+  $('#lockui').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;const i=+b.dataset.d;v[i]=(v[i]+ +b.dataset.s+10)%10;const o=$('#d'+i);o.textContent=v[i];o.classList.remove('roll');void o.offsetWidth;o.classList.add('roll');sfx.tick()});
+}
+
+/* ---- final ---- */
+let timerI=null,tLeft=0;
+function startCountdown(sec){
+  T.countdown=1;render();tLeft=sec;$('#timer').classList.add('on');sfx.engine();
+  clearInterval(timerI);timerI=setInterval(()=>{if(dlg.classList.contains('on')&&$('#dlgT').textContent.startsWith('The front hall'))return;tLeft--;const m=Math.floor(Math.max(0,tLeft)/60),s=Math.max(0,tLeft)%60;$('#tval').textContent=`${m}:${String(s).padStart(2,'0')}`;
+    if(tLeft<=0){clearInterval(timerI);S.closeCalls++;close();say({title:'Close call!',text:'Footsteps on the porch... then they stop. One of the men has dropped his flashlight in the snow, and they are arguing about it in loud whispers. You have a little more time. Hurry!',actions:[{t:'Keep going',fn:()=>startCountdown(45)}]})}},1000);
+  $('#tval').textContent=`${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`;
+}
+function checkFinal(){
+  if(!(S.f.locked&&S.f.bellsHung&&S.f.porch)||S.f.done)return;
+  S.f.done=1;clearInterval(timerI);$('#timer').classList.remove('on');T.countdown=0;T.finale=1;render();
+  setTimeout(()=>{const b=$('#hungBells .bellset');b.classList.remove('jingle');void b.getBBox();b.classList.add('jingle');sfx.jingle();
+    setTimeout(()=>{sfx.siren();say({title:'JINGLE-JINGLE-JINGLE!',text:'Boots on the porch. Someone tries the handle, and the bells explode with noise. The porch light is blinding. And from the end of the street comes the sound of a police siren.',html:`<p><i>"Forget it! This one's not empty!"</i> Boots run through the snow, a van door slams, and an engine disappears down Holly Lane. Blue and red lights arrive a minute later.</p>`,actions:[{t:'Open the front door',fn:finish}],onClose:finish})},900)},700);
+}
+
+/* ================== NAVIGATION ================== */
+let busy=false;
+function goRoom(k,instant){
+  if(!unlocked[k]()){sfx.no();const m=lockMsg[k];return say({title:RNAME[k]+' is locked',text:typeof m=='function'?m():m})}
+  if(k===S.room&&!instant)return;
+  if(busy)return;busy=true;
+  const prev=$('#sc-'+S.room),next=$('#sc-'+k);
+  if(prev!==next){prev.classList.remove('active');prev.classList.add('out');setTimeout(()=>prev.classList.remove('out'),1200)}
+  S.room=k;S.seen['u-'+k]=1;next.classList.add('active');sfx.step();amb.room(k);
+  if(next.scrollWidth>next.clientWidth){next.scrollLeft=(next.scrollWidth-next.clientWidth)/2;const sw=$('#swipe');if(!S.seen.swipe){S.seen.swipe=1;sw.style.opacity=1;setTimeout(()=>sw.style.opacity=0,2600)}}
+  setLight(k==='basement'&&S.f.light);
+  render();setTimeout(()=>{busy=false;enterText(k)},instant?50:700);
+}
+function enterText(k){
+  if(S.seen['t-'+k])return;S.seen['t-'+k]=1;save();
+  const t={
+    living:['Christmas Eve, 8:10 p.m.','You wake up on the sofa... no. Upstairs. A loud POP, and all the upstairs lights went out. You come down to the living room and call out. Nobody answers. The coats are gone. The cars are gone. The house is completely silent.',`<p>Something is not right. <b>Look around:</b> tap or click objects to examine them. Things you pick up go into your bag at the bottom, where you can inspect them. Use the house map to move between rooms. Stuck? Press the light bulb for a hint.</p>`],
+    kitchen:['The kitchen','The kitchen still smells of cinnamon. Somebody left in a hurry: half a sandwich, an open box of cereal, and a clock that ticks much too loudly.'],
+    basement:['The basement','Cold air. The stairs creak under your socks. It is completely dark down here, and somewhere in the darkness, the furnace is breathing.'],
+    bedroom:["Lily's bedroom",'Your sister\'s room, lit by fairy lights. It\'s much tidier than yours. Her wardrobe has a big red padlock on it. Of course it does.'],
+    hall:['The front hall','The front door. Outside, headlights swing slowly into the driveway and then go dark. You don\'t have much time.',`<p>Do what the police told you: <b>lock the door, make some noise, turn on the lights.</b></p>`]
+  }[k];
+  say({title:t[0],text:t[1],html:t[2]||'',actions:[{t:k==='hall'?"Let's do this":'Look around'}],onClose:k==='hall'&&!S.f.done?()=>startCountdown(75):null});
+}
+$('#map').addEventListener('click',e=>{const b=e.target.closest('[data-room]');if(b)goRoom(b.dataset.room)});
+$('#inv').addEventListener('click',e=>{const b=e.target.closest('[data-item]');if(b){sfx.click();inspect(b.dataset.item,b)}});
+stage.addEventListener('click',e=>{const h=e.target.closest('[data-hot]');if(!h||busy)return;if(S.room==='basement'&&!T.light)return;sfx.click();HOT[h.dataset.hot](h)});
+stage.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const h=e.target.closest('[data-hot]');if(h){e.preventDefault();if(S.room==='basement'&&!T.light)return darkCatch.dispatchEvent(new Event('click'));HOT[h.dataset.hot](h)}});
+let pxRaf;stage.addEventListener('pointermove',e=>{if(REDUCED||e.pointerType!=='mouse')return;cancelAnimationFrame(pxRaf);pxRaf=requestAnimationFrame(()=>{stage.style.setProperty('--mx',(e.clientX/innerWidth-.5)*2);stage.style.setProperty('--my',(e.clientY/innerHeight-.5)*2)})});
+
+/* hints */
+$('#hintBtn').addEventListener('click',()=>{
+  const m=mission();const n=S.hl[m.id]||0;
+  const show=()=>{const k=S.hl[m.id]||0;const list=m.h.slice(0,k).map((h,i)=>`<div class="hint"><b>Hint ${i+1}.</b> ${h[0]}</div>`).join('');
+    const last=m.h[k-1];if(last&&last[1])setTimeout(()=>glint(last[1]),400);
+    say({title:'A little help',html:list,actions:k<m.h.length?[{t:'I need another hint',fn:reveal},{t:'Got it',ghost:true}]:[{t:'Got it'}]})};
+  const reveal=()=>{S.hl[m.id]=(S.hl[m.id]||0)+1;S.hints++;save();sfx.chime();show()};
+  if(n===0)say({title:'Stuck?',text:`Your mission: <b>${m.t}</b>`,html:'<p>Try exploring a little more first: every important object glows when you point at it. If you still need help, a hint is fine. It only costs a few points.</p>',actions:[{t:'Show me a hint',fn:reveal},{t:"I'll keep looking",ghost:true}]});
+  else show();
+});
+/* restart */
+$('#menuBtn').addEventListener('click',()=>say({title:'Start again?',text:'You will lose everything you have found so far.',actions:[{t:'Restart the game',fn:restart},{t:'Keep playing',ghost:true}]}));
+function restart(){finished=false;clearInterval(timerI);try{sessionStorage.removeItem(KEY)}catch(e){}S=fresh();for(const k in T)delete T[k];$('#timer').classList.remove('on');setLight(false);$('#end').classList.remove('on');$('#game').classList.remove('on');$('#intro').classList.remove('go');$('#intro').style.display='';$('#contBtn').hidden=true;lastMission='';render();snow.start();amb.room('intro')}
+
+/* ================== INTRO / END ================== */
+function begin(cont){
+  sfx.click();if(!cont){S=fresh();for(const k in T)delete T[k];}S.started=true;save();
+  $('#intro').classList.add('go');$('#fade').classList.add('white');
+  setTimeout(()=>{$('#fade').classList.add('on')},1300);
+  setTimeout(()=>{$('#intro').style.display='none';snow.stop();$('#game').classList.add('on');$$('.scene').forEach(s=>s.classList.remove('active'));
+    const r=S.room;S.room=r;const el=$('#sc-'+r);el.classList.add('active');setLight(r==='basement'&&S.f.light);render();amb.room(r);
+    if(el.scrollWidth>el.clientWidth)el.scrollLeft=(el.scrollWidth-el.clientWidth)/2;
+    $('#fade').classList.remove('on');setTimeout(()=>{$('#fade').classList.remove('white');enterText(r);if(r==='hall'&&S.seen['t-hall']&&!S.f.done)startCountdown(75)},700)},2300);
+}
+$('#startBtn').addEventListener('click',()=>begin(false));
+$('#contBtn').addEventListener('click',()=>begin(true));
+if(S.started&&!S.f.done){$('#contBtn').hidden=false}
+
+let finished=false;
+function finish(){
+  if(finished)return;finished=true;
+  close();$('#fade').classList.add('white','on');amb.room('end');sfx.win();
+  setTimeout(()=>{
+    $('#game').classList.remove('on');$('#end').classList.add('on');snow.start();$('#fade').classList.remove('on');setTimeout(()=>$('#fade').classList.remove('white'),700);
+    const c=S.clues.length,st=S.stars.length,h=S.hints,mins=S.elapsed/60000;
+    const tb=Math.round(mins<=12?400:Math.max(100,400-(mins-12)*300/28));
+    const score=300+c*60+st*100+tb-Math.min(250,h*25);
+    const max=300+CLUES.length*60+400+400;
+    const pct=score/max;
+    const rank=pct>.9?'Master of the House':pct>.75?'Fearless Defender':pct>.6?'Brave Little Hero':'Christmas Eve Survivor';
+    $('#rank').textContent=rank;
+    const tt=`${Math.floor(mins)}:${String(Math.round(S.elapsed/1000)%60).padStart(2,'0')}`;
+    $('#endNote').textContent=(st===4?'All four gold stars are back on the tree. ':'')+'And at the end of Holly Lane, a very familiar car is turning into the street, honking twice.';
+    $('#stats').innerHTML=[['Clues found',`${c} / ${CLUES.length}`,c/CLUES.length],['Gold stars',`${st} / 4`,st/4],['Hints used',h===0?'None!':h,Math.max(0,1-h/10)],['Time',tt,tb/400]].map(([a,b,p])=>`<div class="stat"><small>${a}</small><strong>${b}</strong><div class="bar"><i style="--w:${Math.round(p*100)}%"></i></div></div>`).join('');
+    requestAnimationFrame(()=>setTimeout(()=>$$('.bar i').forEach(i=>i.style.width=i.style.getPropertyValue('--w')),50));
+    let v=0;const step=()=>{v=Math.min(score,v+Math.ceil(score/60));$('#scoreN').textContent=v;if(v<score)requestAnimationFrame(step)};setTimeout(step,700);
+    S.started=false;save();
+  },1100);
+}
+$('#againBtn').addEventListener('click',restart);
+
+/* elapsed time */
+setInterval(()=>{if($('#game').classList.contains('on')&&!S.f.done&&!document.hidden){S.elapsed+=1000;if(S.elapsed%5000===0)save()}},1000);
+
+/* ================== SNOW ================== */
+const snow=(()=>{const c=$('#snow'),x=c.getContext('2d');let P=[],run=false,raf;
+  const size=()=>{c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;const n=Math.min(220,Math.round(innerWidth*innerHeight/7000));P=Array.from({length:n},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:(Math.random()*2.4+.6)*devicePixelRatio,s:Math.random()*.8+.4,w:Math.random()*6.28}))};
+  const tick=()=>{x.clearRect(0,0,c.width,c.height);x.fillStyle='#fff';for(const p of P){p.y+=p.s*devicePixelRatio*(REDUCED?.2:1);p.w+=.01;p.x+=Math.sin(p.w)*.4*devicePixelRatio;if(p.y>c.height){p.y=-5;p.x=Math.random()*c.width}x.globalAlpha=.35+p.r/(6*devicePixelRatio);x.beginPath();x.arc(p.x,p.y,p.r,0,6.28);x.fill()}if(run)raf=requestAnimationFrame(tick)};
+  addEventListener('resize',size);size();
+  return{start(){if(run)return;run=true;c.style.display='';tick()},stop(){run=false;cancelAnimationFrame(raf);c.style.display='none'}}})();
+snow.start();
+
+/* ================== SOUND ================== */
+let AC=null,master,noise,on=false;const amb={room(){},}, layers={};
+function mkNoise(){const b=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b}
+function initAudio(){
+  AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=0;master.connect(AC.destination);noise=mkNoise();
+  const loop=(f)=>{const s=AC.createBufferSource();s.buffer=noise;s.loop=true;const g=AC.createGain();g.gain.value=0;s.connect(f);f.connect(g);g.connect(master);s.start();return g};
+  const bp=AC.createBiquadFilter();bp.type='bandpass';bp.frequency.value=420;bp.Q.value=.6;layers.wind=loop(bp);
+  const lfo=AC.createOscillator(),lg=AC.createGain();lfo.frequency.value=.09;lg.gain.value=220;lfo.connect(lg);lg.connect(bp.frequency);lfo.start();
+  const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=180;layers.rumble=loop(lp);
+  const hp=AC.createBiquadFilter();hp.type='highpass';hp.frequency.value=2500;layers.hiss=loop(hp);
+  layers.fire=AC.createGain();layers.fire.gain.value=0;layers.fire.connect(master);
+  layers.tick=AC.createGain();layers.tick.gain.value=0;layers.tick.connect(master);
+  layers.music=AC.createGain();layers.music.gain.value=0;layers.music.connect(master);
+  setInterval(()=>{if(!on)return;const t=AC.currentTime;for(let i=0;i<3;i++)if(Math.random()<.5)pop(layers.fire,t+Math.random()*.5,.6)},500);
+  setInterval(()=>{if(on)pop(layers.tick,AC.currentTime,.5,3000)},1000);
+  musicLoop();
+}
+function pop(dest,t,v,f=1200){const s=AC.createBufferSource();s.buffer=noise;const g=AC.createGain(),bf=AC.createBiquadFilter();bf.type='bandpass';bf.frequency.value=f*(0.6+Math.random());g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.05);s.connect(bf);bf.connect(g);g.connect(dest);s.start(t,Math.random());s.stop(t+.06)}
+function tone(f,t,d,v=.15,type='sine',dest=master){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g);g.connect(dest);o.start(t);o.stop(t+d+.05)}
+/* original music-box melody (8 bars, D major) */
+const MEL=[[74,1],[78,1],[81,2],[79,1],[78,1],[76,2],[74,1],[76,1],[78,1],[81,1],[83,3],[0,1],[81,1],[79,1],[78,2],[76,1],[74,1],[71,2],[73,1],[74,1],[76,1],[78,1],[74,3],[0,1]];
+function musicLoop(){const beat=.42;let t=AC.currentTime+.2;const go=()=>{if(on&&layers.music.gain.value>.001){let tt=Math.max(t,AC.currentTime+.05);for(const[n,d]of MEL){if(n){const f=440*2**((n-69)/12);tone(f,tt,1.6,.12,'sine',layers.music);tone(f*2,tt,.6,.03,'triangle',layers.music)}tt+=d*beat}t=tt}else t=AC.currentTime+.2;setTimeout(go,on?Math.max(200,(t-AC.currentTime-1)*1000):1500)};go()}
+const MIX={intro:{wind:.22,music:.5,hiss:.02},living:{fire:.5,music:.38,wind:.05},kitchen:{tick:.35,wind:.08,rumble:.05},basement:{rumble:.5,wind:.12,hiss:.02},bedroom:{wind:.2,music:.15},hall:{wind:.3,rumble:.08},end:{music:.55,wind:.12}};
+let curMix='intro';
+amb.room=(k)=>{curMix=k;if(!AC)return;const m=MIX[k]||{};const t=AC.currentTime;for(const n in layers){layers[n].gain.cancelScheduledValues(t);layers[n].gain.setTargetAtTime(m[n]||0,t,.8)}};
+const sfx={};
+const S_=(fn)=>(...a)=>{if(on&&AC)fn(AC.currentTime,...a)};
+sfx.pick=S_(t=>{tone(1318,t,.5,.12);tone(1760,t+.08,.7,.1);tone(2637,t+.16,.6,.05)});
+sfx.chime=S_(t=>{[1568,1976,2349,3136].forEach((f,i)=>tone(f,t+i*.07,.9,.07))});
+sfx.ok=S_(t=>{[587,740,880,1175].forEach((f,i)=>tone(f,t+i*.09,.7,.1,'triangle'))});
+sfx.win=S_(t=>{[587,740,880,1175,1480,1760].forEach((f,i)=>tone(f,t+i*.12,1.4,.1,'triangle'))});
+sfx.no=S_(t=>{tone(196,t,.25,.12,'triangle');tone(185,t+.12,.3,.1,'triangle')});
+sfx.click=S_(t=>pop(master,t,.25,2500));
+sfx.tick=S_(t=>pop(master,t,.3,3500));
+sfx.step=S_(t=>{pop(master,t,.3,300);pop(master,t+.25,.25,280)});
+sfx.paper=S_(t=>{for(let i=0;i<6;i++)pop(master,t+i*.04,.2,4000)});
+sfx.drawer=S_(t=>{tone(110,t,.25,.12,'sawtooth');pop(master,t+.2,.4,500)});
+sfx.fridge=S_(t=>{pop(master,t,.4,600);tone(60,t,1.2,.06,'sawtooth')});
+sfx.unlock=S_(t=>{pop(master,t,.6,900);pop(master,t+.12,.8,400);tone(220,t+.12,.2,.08,'square')});
+sfx.power=S_(t=>{pop(master,t,1,200);tone(55,t,1.5,.12,'sawtooth');tone(110,t+.1,1.2,.05,'sine')});
+sfx.jingle=S_(t=>{for(let i=0;i<14;i++){const f=2200+Math.random()*1800;tone(f,t+i*.05+Math.random()*.03,.35,.05,'sine');tone(f*1.5,t+i*.05,.2,.02,'sine')}});
+sfx.beep=S_((t,k)=>tone(600+(+k||0)*60,t,.15,.08,'square'));
+sfx.engine=S_(t=>{const o=AC.createOscillator(),g=AC.createGain(),f=AC.createBiquadFilter();o.type='sawtooth';o.frequency.setValueAtTime(42,t);o.frequency.linearRampToValueAtTime(55,t+1.5);o.frequency.linearRampToValueAtTime(38,t+3);f.type='lowpass';f.frequency.value=200;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.6);g.gain.linearRampToValueAtTime(0,t+3);o.connect(f);f.connect(g);g.connect(master);o.start(t);o.stop(t+3.1)});
+sfx.siren=S_(t=>{const o=AC.createOscillator(),g=AC.createGain();o.type='triangle';for(let i=0;i<6;i++){o.frequency.setValueAtTime(700,t+i*.6);o.frequency.linearRampToValueAtTime(950,t+i*.6+.3);o.frequency.linearRampToValueAtTime(700,t+i*.6+.6)}g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+1);g.gain.linearRampToValueAtTime(0,t+3.6);o.connect(g);g.connect(master);o.start(t);o.stop(t+3.7)});
+$('#soundBtn').addEventListener('click',async()=>{
+  try{if(!AC)initAudio();on=!on;if(on&&AC.state==='suspended')await AC.resume();master.gain.setTargetAtTime(on?.55:0,AC.currentTime,.3);amb.room(curMix)}catch(e){on=false}
+  $('#soundBtn').setAttribute('aria-pressed',on);$('#sndWave').setAttribute('d',on?'M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12':'M16 9l5 6M21 9l-5 6');
+  toast(on?'Sound on':'Sound off');
+});
+
+render();
+window.__game={S:()=>S,HOT,goRoom,inspect,mission};
+}
+</script>
+</body>
+</html>
